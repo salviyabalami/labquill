@@ -1,3 +1,3 @@
 # Results
 
-No experiments have been run. Store actual run-level metrics, metadata and analysis here after execution; never insert illustrative data as observed results.
+No scored experiments have run. Single-agent calibration passed 3/3 but is excluded from benchmark. Export actual run_results.csv, test_results.csv and summary.json after execution. Keep sensitive logs private until reviewed.

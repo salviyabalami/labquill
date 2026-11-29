@@ -1,0 +1,27 @@
+{
+  "schema_version": 1,
+  "experiment_id": "labquill-v1",
+  "model": null,
+  "reasoning_effort": null,
+  "codex_cli_version": "0.172.0",
+  "python_version": null,
+  "seed": 143,
+  "tasks": [
+    "data_analysis",
+    "numerical_integration",
+    "decay_simulation"
+  ],
+  "conditions": [
+    "A",
+    "B",
+    "C"
+  ],
+  "trials_per_cell": 5,
+  "fallback_trials_per_cell": 3,
+  "max_workers": 3,
+  "generation_timeout_seconds": 300,
+  "evaluation_timeout_seconds_per_test": 30,
+  "tests_per_task": 15,
+  "network_for_generated_code": false,
+  "allow_human_intervention": false
+}
