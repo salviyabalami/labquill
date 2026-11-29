@@ -1,0 +1,478 @@
+[
+  {
+    "id": "P01",
+    "stage": "Define",
+    "title": "Scientific requirements specification",
+    "fields": [
+      {
+        "key": "context",
+        "label": "Research context",
+        "starter": "I am studying … and need software to …",
+        "required": true
+      },
+      {
+        "key": "inputs",
+        "label": "Inputs",
+        "starter": "My data comes from … and uses units …",
+        "required": true
+      },
+      {
+        "key": "outputs",
+        "label": "Outputs",
+        "starter": "I need the software to produce …",
+        "required": true
+      },
+      {
+        "key": "method",
+        "label": "Scientific method",
+        "starter": "The relevant equations or methods are … (or I am unsure)",
+        "required": true
+      },
+      {
+        "key": "constraints",
+        "label": "Additional constraints",
+        "starter": "My additional preferences or constraints are … (or None).",
+        "required": false
+      }
+    ],
+    "instructions": "Produce a reviewable specification, not code. Identify assumptions, valid input ranges, edge cases and objective acceptance criteria.",
+    "verification": "If essential inputs are incomplete or ambiguous, ask before proceeding. Do not invent scientific requirements or results. Report actual checks and remaining limitations.",
+    "evaluationStatus": "not_evaluated"
+  },
+  {
+    "id": "P02",
+    "stage": "Define",
+    "title": "Implementation planning",
+    "fields": [
+      {
+        "key": "goal",
+        "label": "Objective",
+        "starter": "My software should …",
+        "required": true
+      },
+      {
+        "key": "spec",
+        "label": "Approved specification",
+        "starter": "The agreed requirements are …",
+        "required": true
+      },
+      {
+        "key": "environment",
+        "label": "Environment",
+        "starter": "I plan to use …",
+        "required": true
+      },
+      {
+        "key": "constraints",
+        "label": "Additional constraints",
+        "starter": "My additional preferences or constraints are … (or None).",
+        "required": false
+      }
+    ],
+    "instructions": "Propose small implementation milestones, interfaces, dependencies and a test plan. Identify tradeoffs and open questions; do not implement yet.",
+    "verification": "If essential inputs are incomplete or ambiguous, ask before proceeding. Do not invent scientific requirements or results. Report actual checks and remaining limitations.",
+    "evaluationStatus": "not_evaluated"
+  },
+  {
+    "id": "P03",
+    "stage": "Prepare",
+    "title": "Scientific project initialization",
+    "fields": [
+      {
+        "key": "goal",
+        "label": "Project purpose",
+        "starter": "My project will …",
+        "required": true
+      },
+      {
+        "key": "environment",
+        "label": "Environment",
+        "starter": "I use Python version … on …",
+        "required": true
+      },
+      {
+        "key": "data",
+        "label": "Data handling",
+        "starter": "My data is stored … and may be shared with …",
+        "required": true
+      },
+      {
+        "key": "constraints",
+        "label": "Additional constraints",
+        "starter": "My additional preferences or constraints are … (or None).",
+        "required": false
+      }
+    ],
+    "instructions": "Propose a minimal repository layout, dependency setup, README, gitignore, example tests and CI. Keep private data out of Git and seek approval before destructive changes.",
+    "verification": "If essential inputs are incomplete or ambiguous, ask before proceeding. Do not invent scientific requirements or results. Report actual checks and remaining limitations.",
+    "evaluationStatus": "not_evaluated"
+  },
+  {
+    "id": "P04",
+    "stage": "Generate",
+    "title": "Scientific data analysis",
+    "fields": [
+      {
+        "key": "objective",
+        "label": "Scientific objective",
+        "starter": "I am conducting research on … The purpose of this program is to …",
+        "required": true
+      },
+      {
+        "key": "data",
+        "label": "Input data",
+        "starter": "My data is stored in … Each observation represents … Columns and units are …",
+        "required": true
+      },
+      {
+        "key": "outputs",
+        "label": "Expected outputs",
+        "starter": "I want to calculate … and produce …",
+        "required": true
+      },
+      {
+        "key": "method",
+        "label": "Scientific requirements",
+        "starter": "The analysis should follow … Important assumptions are … (or I am unsure)",
+        "required": true
+      },
+      {
+        "key": "constraints",
+        "label": "Additional constraints",
+        "starter": "My additional preferences or constraints are … (or None).",
+        "required": false
+      }
+    ],
+    "instructions": "Separate loading, validation, computation and visualization where appropriate. Handle invalid or missing data explicitly; never silently alter data. Deliver code, tests and execution instructions; compare results against known examples.",
+    "verification": "If essential inputs are incomplete or ambiguous, ask before proceeding. Do not invent scientific requirements or results. Report actual checks and remaining limitations.",
+    "evaluationStatus": "not_evaluated"
+  },
+  {
+    "id": "P05",
+    "stage": "Generate",
+    "title": "Numerical method implementation",
+    "fields": [
+      {
+        "key": "method",
+        "label": "Method and purpose",
+        "starter": "I need to implement … using the formula …",
+        "required": true
+      },
+      {
+        "key": "inputs",
+        "label": "Inputs and outputs",
+        "starter": "The parameters and units are … The function should return …",
+        "required": true
+      },
+      {
+        "key": "precision",
+        "label": "Numerical constraints",
+        "starter": "The valid ranges and required accuracy are …",
+        "required": true
+      },
+      {
+        "key": "constraints",
+        "label": "Additional constraints",
+        "starter": "My additional preferences or constraints are … (or None).",
+        "required": false
+      }
+    ],
+    "instructions": "Explain the mathematical approach; validate dimensions and ranges, address numerical stability and precision, provide modular code and tests against independently calculated or analytical results with justified tolerances.",
+    "verification": "If essential inputs are incomplete or ambiguous, ask before proceeding. Do not invent scientific requirements or results. Report actual checks and remaining limitations.",
+    "evaluationStatus": "not_evaluated"
+  },
+  {
+    "id": "P06",
+    "stage": "Generate",
+    "title": "Data cleaning and validation",
+    "fields": [
+      {
+        "key": "data",
+        "label": "Dataset",
+        "starter": "My dataset contains … with columns and units …",
+        "required": true
+      },
+      {
+        "key": "rules",
+        "label": "Cleaning rules",
+        "starter": "Missing values should … Invalid measurements should …",
+        "required": true
+      },
+      {
+        "key": "output",
+        "label": "Outputs",
+        "starter": "I need a cleaned dataset and a report of …",
+        "required": true
+      },
+      {
+        "key": "constraints",
+        "label": "Additional constraints",
+        "starter": "My additional preferences or constraints are … (or None).",
+        "required": false
+      }
+    ],
+    "instructions": "Preserve raw data; implement explicit validation and authorized transformations. Report counts and reasons for changes. Add tests for malformed, missing and boundary inputs.",
+    "verification": "If essential inputs are incomplete or ambiguous, ask before proceeding. Do not invent scientific requirements or results. Report actual checks and remaining limitations.",
+    "evaluationStatus": "not_evaluated"
+  },
+  {
+    "id": "P07",
+    "stage": "Validate",
+    "title": "Unit test generation",
+    "fields": [
+      {
+        "key": "spec",
+        "label": "Scientific specification",
+        "starter": "The intended behavior is …",
+        "required": true
+      },
+      {
+        "key": "code",
+        "label": "Source files or functions",
+        "starter": "The code to test is located at …",
+        "required": true
+      },
+      {
+        "key": "known",
+        "label": "Known results",
+        "starter": "For input … the expected result is … (or I need help deriving it)",
+        "required": true
+      },
+      {
+        "key": "constraints",
+        "label": "Additional constraints",
+        "starter": "My additional preferences or constraints are … (or None).",
+        "required": false
+      }
+    ],
+    "instructions": "Derive expected results from the specification rather than existing outputs. Use pytest, cover normal, boundary and invalid cases, justify tolerances. Run tests if possible and report failures; do not weaken tests to hide defects.",
+    "verification": "If essential inputs are incomplete or ambiguous, ask before proceeding. Do not invent scientific requirements or results. Report actual checks and remaining limitations.",
+    "evaluationStatus": "not_evaluated"
+  },
+  {
+    "id": "P08",
+    "stage": "Validate",
+    "title": "Scientific correctness verification",
+    "fields": [
+      {
+        "key": "objective",
+        "label": "Scientific objective",
+        "starter": "The intended experiment or calculation is …",
+        "required": true
+      },
+      {
+        "key": "reference",
+        "label": "Reference method",
+        "starter": "The reference equations, units or known results are …",
+        "required": true
+      },
+      {
+        "key": "code",
+        "label": "Implementation",
+        "starter": "The relevant files or functions are …",
+        "required": true
+      },
+      {
+        "key": "constraints",
+        "label": "Additional constraints",
+        "starter": "My additional preferences or constraints are … (or None).",
+        "required": false
+      }
+    ],
+    "instructions": "Review formulas, units, assumptions, stability, missing data, boundary conditions and misleading outputs. Distinguish confirmed errors from potential concerns; propose independent checks.",
+    "verification": "If essential inputs are incomplete or ambiguous, ask before proceeding. Do not invent scientific requirements or results. Report actual checks and remaining limitations.",
+    "evaluationStatus": "not_evaluated"
+  },
+  {
+    "id": "P09",
+    "stage": "Validate",
+    "title": "Numerical debugging",
+    "fields": [
+      {
+        "key": "problem",
+        "label": "Observed problem",
+        "starter": "I expected … but obtained …",
+        "required": true
+      },
+      {
+        "key": "reproduce",
+        "label": "Reproduction steps",
+        "starter": "The issue occurs when I run … using …",
+        "required": true
+      },
+      {
+        "key": "reference",
+        "label": "Reference result",
+        "starter": "The expected result is based on …",
+        "required": true
+      },
+      {
+        "key": "constraints",
+        "label": "Additional constraints",
+        "starter": "My additional preferences or constraints are … (or None).",
+        "required": false
+      }
+    ],
+    "instructions": "Reproduce the issue if possible, isolate likely causes, inspect units and numerical precision, propose the smallest justified fix and regression tests. Report uncertainty and actual execution outcomes.",
+    "verification": "If essential inputs are incomplete or ambiguous, ask before proceeding. Do not invent scientific requirements or results. Report actual checks and remaining limitations.",
+    "evaluationStatus": "not_evaluated"
+  },
+  {
+    "id": "P10",
+    "stage": "Review & Refine",
+    "title": "Code quality and refactoring",
+    "fields": [
+      {
+        "key": "code",
+        "label": "Scope",
+        "starter": "The files I want reviewed are …",
+        "required": true
+      },
+      {
+        "key": "behavior",
+        "label": "Behavior to preserve",
+        "starter": "The existing behavior that must remain unchanged is …",
+        "required": true
+      },
+      {
+        "key": "constraints",
+        "label": "Additional constraints",
+        "starter": "My additional preferences or constraints are … (or None).",
+        "required": false
+      }
+    ],
+    "instructions": "Identify maintainability problems, propose focused refactors, preserve scientific behavior and public interfaces unless authorized, run regression tests and summarize changes.",
+    "verification": "If essential inputs are incomplete or ambiguous, ask before proceeding. Do not invent scientific requirements or results. Report actual checks and remaining limitations.",
+    "evaluationStatus": "not_evaluated"
+  },
+  {
+    "id": "P11",
+    "stage": "Review & Refine",
+    "title": "Security and privacy review",
+    "fields": [
+      {
+        "key": "scope",
+        "label": "Scope",
+        "starter": "The code or dependencies to review are …",
+        "required": true
+      },
+      {
+        "key": "sensitivity",
+        "label": "Data sensitivity",
+        "starter": "The project handles … and must follow …",
+        "required": true
+      },
+      {
+        "key": "constraints",
+        "label": "Additional constraints",
+        "starter": "My additional preferences or constraints are … (or None).",
+        "required": false
+      }
+    ],
+    "instructions": "Review secrets, unsafe commands, untrusted inputs, dependencies and data transfers. Prioritize findings by impact, suggest safe fixes and distinguish confirmed findings from unverified risks. Do not transmit data or run destructive actions.",
+    "verification": "If essential inputs are incomplete or ambiguous, ask before proceeding. Do not invent scientific requirements or results. Report actual checks and remaining limitations.",
+    "evaluationStatus": "not_evaluated"
+  },
+  {
+    "id": "P12",
+    "stage": "Review & Refine",
+    "title": "Code change review",
+    "fields": [
+      {
+        "key": "change",
+        "label": "Change context",
+        "starter": "The branch, diff or files to review are …",
+        "required": true
+      },
+      {
+        "key": "intent",
+        "label": "Intended behavior",
+        "starter": "The change is supposed to …",
+        "required": true
+      },
+      {
+        "key": "tests",
+        "label": "Existing verification",
+        "starter": "The tests or known results are …",
+        "required": true
+      },
+      {
+        "key": "constraints",
+        "label": "Additional constraints",
+        "starter": "My additional preferences or constraints are … (or None).",
+        "required": false
+      }
+    ],
+    "instructions": "Review the diff for regressions, scientific correctness, scope, security and missing tests. Cite file locations where possible; recommend fixes and report checks actually performed.",
+    "verification": "If essential inputs are incomplete or ambiguous, ask before proceeding. Do not invent scientific requirements or results. Report actual checks and remaining limitations.",
+    "evaluationStatus": "not_evaluated"
+  },
+  {
+    "id": "P13",
+    "stage": "Document",
+    "title": "Research documentation",
+    "fields": [
+      {
+        "key": "purpose",
+        "label": "Project purpose",
+        "starter": "This project investigates …",
+        "required": true
+      },
+      {
+        "key": "usage",
+        "label": "Usage",
+        "starter": "To run the analysis, users need …",
+        "required": true
+      },
+      {
+        "key": "methods",
+        "label": "Scientific methods",
+        "starter": "The analysis uses … with assumptions …",
+        "required": true
+      },
+      {
+        "key": "constraints",
+        "label": "Additional constraints",
+        "starter": "My additional preferences or constraints are … (or None).",
+        "required": false
+      }
+    ],
+    "instructions": "Draft a README with installation, data provenance, units, parameters, execution, expected outputs, validation and limitations. Mark unknown information rather than inventing it.",
+    "verification": "If essential inputs are incomplete or ambiguous, ask before proceeding. Do not invent scientific requirements or results. Report actual checks and remaining limitations.",
+    "evaluationStatus": "not_evaluated"
+  },
+  {
+    "id": "P14",
+    "stage": "Document",
+    "title": "Reproducibility verification",
+    "fields": [
+      {
+        "key": "context",
+        "label": "Experiment",
+        "starter": "The experiment aims to … and should produce …",
+        "required": true
+      },
+      {
+        "key": "files",
+        "label": "Project files",
+        "starter": "The code, data and configuration are located …",
+        "required": true
+      },
+      {
+        "key": "environment",
+        "label": "Environment",
+        "starter": "The expected Python version and dependencies are …",
+        "required": true
+      },
+      {
+        "key": "constraints",
+        "label": "Additional constraints",
+        "starter": "My additional preferences or constraints are … (or None).",
+        "required": false
+      }
+    ],
+    "instructions": "Inspect dependencies, data provenance, preprocessing, configuration, units, seeds and validation procedures. Identify missing information; attempt clean-environment reproduction only if possible and report actual outcomes.",
+    "verification": "If essential inputs are incomplete or ambiguous, ask before proceeding. Do not invent scientific requirements or results. Report actual checks and remaining limitations.",
+    "evaluationStatus": "not_evaluated"
+  }
+]
