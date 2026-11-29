@@ -15,4 +15,43 @@ def render(p):
     return (f"## {p['id']} — {p['title']}\n\nStage: {p['stage']} | Evaluation status: {status}\n\n"
             "Act as a scientific software engineering assistant.\n\n### Researcher input\n\n"
             + "\n".join(fields) + f"\n### Instructions\n\n{p['instructions']}\n\n### Verification\n\n{p['verification']}\n")
-(ROOT / "toolkit/PROMPT_LIBRARY.md").write_text(header + "\n".join(map(render, prompts)), encoding="utf-8")
+import re
+
+GROUPS = {
+    "Define": "01-planning",
+    "Prepare": "02-project-setup",
+    "Generate": "03-code-generation",
+    "Validate": "04-testing-validation",
+    "Review & Refine": "05-review-refinement",
+    "Document": "06-documentation-reproducibility"
+}
+TOOLKIT = ROOT / "toolkit"
+INTRO = "Generated from `prompts.json`. Replace every required TODO with your own information; optional fields can be None. Sentence starters are examples, not requirements. Do not share confidential data. Templates are drafts unless explicitly marked evaluated."
+def slug(text):
+    return re.sub(r"[^a-z0-9]+", "-", text.lower()).strip("-")
+
+def write(path, content):
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(content, encoding="utf-8")
+
+def main():
+    index = "# Labquill prompt library\n\n" + INTRO + "\n\nBrowse by subject or use the [complete library](PROMPT_LIBRARY_FULL.md).\n\n"
+    for stage, folder in GROUPS.items():
+        index += f"## {stage}\n\n"
+        sub = f"# {stage}\n\n[All prompts](../../PROMPT_LIBRARY.md)\n\n"
+        for p in prompts:
+            if p["stage"] != stage:
+                continue
+            leaf = f"{p['id']}-{slug(p['title'])}.md"
+            title = f"{p['id']} — {p['title']}"
+            index += f"- [{title}](prompts/{folder}/{leaf})\n"
+            sub += f"- [{title}]({leaf})\n"
+            write(TOOLKIT / "prompts" / folder / leaf, render(p).replace("## ", "# ", 1))
+        index += "\n"
+        write(TOOLKIT / "prompts" / folder / "README.md", sub)
+    write(TOOLKIT / "PROMPT_LIBRARY.md", index)
+    write(TOOLKIT / "PROMPT_LIBRARY_FULL.md", header + "\n".join(map(render, prompts)))
+
+if __name__ == "__main__":
+    main()
+

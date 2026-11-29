@@ -1,19 +1,11 @@
-# Draft experimental protocol — not frozen
-
-Question: Does structured prompting or the integrated Labquill workflow improve scientific code reliability? Exploratory study, not a general benchmark.
-
-## Conditions
-A: direct task prompt. B: structured prompt with identical scientific requirements plus explicit engineering guidance. C: B plus researcher AGENTS.md, starter template and required development tests. Same model/version, task contract, comparable tools, time/token budget and clean starting environment. A may spontaneously write tests. Record actual resources and interventions; B vs C estimates the bundle, not individual components.
-
-## Candidate tasks
-1. Grouped CSV statistics with explicit missing/invalid data policy and sample standard deviation.
-2. Trapezoidal integration on nonuniform samples with input validation.
-3. First-order exponential decay simulation using a specified numerical method, time-grid and error contract.
-
-Freeze precise function interfaces, requirements, permitted dependencies, reference outputs and tests before generation. Validate independent tests against reference implementations. Keep hidden tests and references outside the public repo and outside generation workspaces until all trials are complete. Do not let the root contributor AGENTS.md leak into baseline generation. Use isolated workspaces and fresh sessions. Preserve raw prompts, model identifiers, outputs, logs and failures. Execute generated code in a restricted environment with timeouts, no secrets and no network where feasible.
-
-## Sample size
-Target 3 tasks × 3 conditions × 5 independent trials = 45; fallback 3 trials = 27. Decide fallback before inspecting comparative results. Report all runs and deviations; no selective exclusion. If execution fails, record failure and score unpassed applicable tests as zero under a predefined policy.
-
-## Metrics
-Primary: independent functional and edge-case pass rates (passed / total specified tests). Secondary: clean-environment execution, review checklist, lint/security findings if consistently measured, time, iterations and human interventions. Snapshot initial and final code if feasible, with comparable budgets. Report per-task and per-condition means and variation across trials; do not treat individual tests as independent trial replicates. Report null or negative results honestly. No results exist yet.
+# Labquill experimental protocol v1 — design specified, pending freeze
+## Question and hypotheses
+Does structured engineering guidance improve AI-generated scientific software correctness (A vs B)? Does the integrated toolkit add benefit (B vs C)? What are the runtime/token tradeoffs? Exploratory, not a general benchmark or a test of formatting alone. B vs C measures a bundle; no causal attribution to individual resources.
+## Design
+Three task contracts in tasks/, three conditions defined in prompts/README.md, five fresh independent sessions per cell (45 runs). Predeclared fallback: three per cell (27) chosen before any scored outcomes are inspected, based on pilot capacity; if interrupted later report incomplete data and denominators, do not retrospectively select trials. Seed 143 randomized schedule with 3 concurrent workers; balance task/condition exposure and record actual order. Same explicitly selected available model, reasoning setting, CLI version, Python version, tools, time budget and operational instructions. Freeze configuration, prompt/task hashes, starter and hidden test manifest before scored runs; no changes after observing results. 
+## Generation
+Use noninteractive Codex exec, fresh ephemeral session per trial, isolated workspace outside checkout. No cross-trial access or evaluation feedback. A and B can test voluntarily; C requires tests. No interactive approvals, external commands outside sandbox, secrets, network for generated code, or human edits. Preserve raw solution and JSONL logs. Five-minute generation budget; record termination and score captured artifact even if agent timed out. If no runnable artifact, all tests unpassed. Infrastructure errors (provider outage, auth, rate limit) are distinct from agent failures: log every attempt; retry only infrastructure errors once under same settings and report counts; do not retry poor code. Never expose hidden tests during generation.
+## Evaluation
+15 independent cases per task (target 5 normal, 5 edge, 5 invalid); fixed manifest with stable IDs/categories and expected outcomes; verify each passes independent reference and relevant deliberately wrong implementations fail before freeze. Use deterministic pytest-based harness with per-case 30s timeout, restricted container, no network, credentials or write access to harness. Score passed cases / all 15, including crash/timeouts as unpassed; distinguish failure types. Primary metrics: overall, normal, edge+invalid pass rates and complete success. Secondary: elapsed generation time, reported token usage (including cached and reasoning when available), command count, execution failures, optional blinded 0–10 quality rubric. Missing telemetry is null, not zero. Record evaluator time separately. Aggregate per-run means, SD/range by task and condition, report counts; tests within one implementation are not independent trials. No claims of statistical significance from this small study.
+## Pilot and freeze
+Single-agent calibration on Fahrenheit conversion succeeded (3/3 independent checks; file generation, CLI events and usage verified); not a scored task. Next: concurrent separate calibration with all three resource conditions, validate safety/isolation, model and usage capacity, logging and resume behavior. No benchmark results yet. See IMPLEMENTATION_SPEC.md for acceptance gates.

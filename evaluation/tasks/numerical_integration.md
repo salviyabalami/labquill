@@ -1,0 +1,4 @@
+# T2 — Composite trapezoidal integration
+Implement solution.py with integrate_trapezoidal(x: list[float], y: list[float]) -> float, standard library only.
+Inputs are lists of real int/float values (bool excluded), all finite; require equal lengths >=2 and strictly increasing x. Raise ValueError for violations including wrong input container or element type. Do not sort, mutate inputs, or use a library integration routine. Compute signed sum of (x[i+1]-x[i])*(y[i]+y[i+1])/2 across every interval, allowing nonuniform spacing, negative coordinates and negative y. Return float. No file I/O or printing.
+Test domain uses representable arithmetic without overflow; compare to independently calculated trapezoid sums, not exact integrals of arbitrary nonlinear functions. rel_tol=1e-9, abs_tol=1e-12.

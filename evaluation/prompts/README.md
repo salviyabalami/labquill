@@ -1,0 +1,6 @@
+# Condition prompt construction
+Each trial receives the exact bytes of its task contract in TASK.md and a universal operational message: implement the task in solution.py in the assigned workspace; use only standard-library dependencies for the solution; no external files, network, or human input; stop within the allotted budget. Tools and installed Python environment are identical.
+A: direct request to implement TASK.md. No additional engineering guidance.
+B: render P04 for T1 and P05 for T2/T3 from toolkit/prompts.json with fields filled exclusively from TASK.md; attach the complete unchanged TASK.md. Include the template's engineering and verification instructions. Use the same rendered text in C. Do not add scientific requirements that are not in TASK.md.
+C: B plus the researcher toolkit/AGENTS.md at the workspace root and a functioning generic starter template (no task-specific code or answers). Explicitly require running development tests and addressing failures within budget. A/B may write and run tests voluntarily.
+Before scored generation, save all rendered prompts and hashes, starter snapshot and config; verify no unresolved TODOs or extra scientific requirements. Operational prompt and CLI flags identical across conditions. Do not run inside the Labquill checkout.
