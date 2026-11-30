@@ -1,33 +1,27 @@
 # Researcher readiness checklist
 
-Use before relying on AI-generated scientific software. Not a certification.
+Use before relying on AI-generated scientific software. Checklist completion does not certify scientific correctness.
 
 ## Requirements
-- [ ] Scientific objective and outputs defined
-- [ ] Formulas, methods and units reviewed
-- [ ] Assumptions documented
+- [ ] Scientific objectives, inputs, and expected outputs defined
+- [ ] Methods, formulas, units, and assumptions reviewed
 
-## Testing
-- [ ] Known examples independently verified
-- [ ] Edge and invalid inputs tested
-- [ ] Actual test outcomes reviewed
+## Testing & Validation
+- [ ] Known results independently verified and test outcomes reviewed
+- [ ] Edge cases and invalid inputs tested
 
-## Quality
-- [ ] Major components understood
-- [ ] Functions and names clear
-- [ ] Generated changes reviewed
+## Code Quality
+- [ ] Code structure, functions, and naming are clear and understood
+- [ ] AI-generated changes reviewed for correctness and maintainability
 
-## Security
-- [ ] No credentials or confidential data exposed
-- [ ] Dependencies and commands reviewed
-- [ ] Approved data handling followed
+## Security & Privacy
+- [ ] Sensitive data protected and approved handling practices followed
+- [ ] Dependencies and generated commands reviewed
 
-## Version control
-- [ ] Code tracked in Git
-- [ ] Working version recoverable
-- [ ] Changes reviewed before merge
+## Version Control
+- [ ] Code tracked in Git with a recoverable working version
+- [ ] Changes reviewed before merging
 
 ## Reproducibility
-- [ ] Dependencies and execution documented
-- [ ] Data, parameters, preprocessing and seeds recorded
-- [ ] Clean-environment or independent check completed where feasible
+- [ ] Dependencies, execution steps, data, parameters, preprocessing, and seeds documented
+- [ ] Independent or clean-environment execution verified where feasible

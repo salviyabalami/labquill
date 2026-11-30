@@ -1,0 +1,133 @@
+.scientific-figure {
+  --plot-ink: var(--accent);
+  --figure-paper: color-mix(in srgb, var(--surface) 83%, var(--tint));
+  width: 100%;
+  min-width: 0;
+  margin: 0;
+  overflow: hidden;
+  border: 1px solid color-mix(in srgb, var(--line) 44%, var(--border));
+  border-radius: 7px;
+  color: var(--text);
+  background: var(--figure-paper);
+  box-shadow: 0 8px 26px color-mix(in srgb, var(--text) 5%, transparent);
+}
+.figure-meta,
+.scientific-figure figcaption {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.65rem 0.9rem;
+  font-family: var(--mono);
+  background: color-mix(in srgb, var(--surface) 64%, var(--tint));
+}
+.figure-meta {
+  color: var(--link);
+  border-bottom: 1px solid var(--border);
+  text-transform: uppercase;
+  font-size: 0.66rem;
+  font-weight: 650;
+  letter-spacing: 0.1em;
+}
+.figure-meta i {
+  display: inline-block;
+  width: 0.46rem;
+  height: 0.46rem;
+  margin-inline-end: 0.48rem;
+  background: var(--accent);
+}
+.figure-viewport {
+  aspect-ratio: 460 / 286;
+  position: relative;
+  background-image: radial-gradient(
+    color-mix(in srgb, var(--line) 32%, transparent) 0.7px,
+    transparent 0.85px
+  );
+  background-size: 14px 14px;
+}
+.figure-layer {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transition: opacity 650ms ease-in-out;
+}
+.figure-layer.is-current {
+  opacity: 1;
+}
+.figure-layer svg,
+.integration-plot {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.scientific-figure figcaption {
+  border-top: 1px solid var(--border);
+  color: var(--muted);
+  font-size: clamp(0.61rem, 0.8vw, 0.74rem);
+  line-height: 1.35;
+  min-height: 2.3rem;
+}
+.scientific-figure figcaption code {
+  color: var(--link);
+  white-space: nowrap;
+}
+.mesh-strip {
+  fill: color-mix(in srgb, var(--figure-paper) 93%, var(--plot-ink));
+  stroke: var(--plot-ink);
+  stroke-width: 1;
+}
+.mesh-cross {
+  fill: none;
+  stroke: var(--plot-ink);
+  stroke-width: 0.65;
+}
+.plot-type {
+  fill: var(--muted);
+  font: 12px var(--mono);
+}
+.plot-grid {
+  stroke: var(--border);
+  stroke-dasharray: 3 4;
+}
+.plot-axis {
+  fill: none;
+  stroke: var(--line);
+}
+.plot-curve {
+  fill: none;
+  stroke: var(--plot-ink);
+  stroke-width: 2.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.plot-trapezoid,
+.stat-band {
+  fill: color-mix(in srgb, var(--plot-ink) 15%, transparent);
+}
+.plot-trapezoid {
+  stroke: var(--plot-ink);
+  stroke-width: 1.2;
+}
+.plot-point {
+  fill: var(--surface);
+  stroke: var(--plot-ink);
+  stroke-width: 2;
+}
+.stat-mean {
+  stroke-width: 1.6;
+  stroke-dasharray: 5 4;
+}
+.integration-plot {
+  --plot-ink: var(--comparison-success, var(--link));
+}
+.integration-plot[data-spacing="unit"] {
+  --plot-ink: var(--comparison-error, #965235);
+}
+[data-theme="dark"] .integration-plot[data-spacing="unit"] {
+  --plot-ink: var(--comparison-error, #f1aa90);
+}
+@media (prefers-reduced-motion: reduce) {
+  .figure-layer {
+    transition: none;
+  }
+}
