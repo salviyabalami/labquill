@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import { mkdir, readFile } from "node:fs/promises";
+import { mkdir, readFile, stat } from "node:fs/promises";
 import { chromium } from "playwright-core";
 import { preview } from "vite";
 
@@ -22,6 +22,7 @@ try {
   const visit = async (path) => {
     await page.goto(base + "#/" + path);
     await page.locator("h1").waitFor();
+    assert.equal(await page.title(), "Labquill");
   };
   const snap = (name) =>
     page.screenshot({
@@ -90,6 +91,7 @@ try {
   assert.equal(await page.locator("dialog[open]").count(), 0);
   await page.getByLabel("Select template").selectOption("P08");
   await page.reload();
+  assert.equal(await page.title(), "Labquill");
   await page
     .getByRole("heading", {
       name: "Scientific correctness verification",
@@ -400,7 +402,15 @@ try {
   }
   await page.setViewportSize({ width: 1440, height: 1000 });
   await visit("about");
-  assert.equal(await page.locator(".reference a").count(), 6);
+  const references = await readFile("../docs/REFERENCES.md", "utf8");
+  const expectedUrls = Array.from(
+    references.matchAll(/^- .*? (https:\/\/\S+) —/gm),
+    match => new URL(match[1]).href,
+  );
+  assert.deepEqual(
+    await page.locator(".about-references a").evaluateAll(links => links.map(link => link.href)),
+    expectedUrls,
+  );
   assert.ok(base.endsWith("/labquill/"));
   await visit("");
   const homeWidth = await widthOfRail();
@@ -495,6 +505,90 @@ try {
     await card.click();
     assert.ok(!page.url().endsWith("#/"));
     await visit("");
+  }
+  await visit("evaluation");
+  const aggregate = JSON.parse(
+    await readFile("../evaluation/v2/results/public-results.json", "utf8"),
+  );
+  const diagnostic = aggregate.post_hoc_formatting_sensitivity;
+  for (const [index, id] of ["A", "B", "C"].entries()) {
+    const counts = aggregate.primary.conditions[id];
+    const tests = counts.implementations_with_development_tests;
+    const row = page.locator(".dot-row").nth(index);
+    assert.equal(await row.locator(".dots i").count(), tests.total);
+    assert.equal(await row.locator(".dots .filled").count(), tests.passed);
+    const bars = page
+      .locator(".bench-grid > div")
+      .nth(index)
+      .locator(".bench-measure");
+    for (const [series, count] of [
+      counts.cases,
+      diagnostic.adjusted_cases_by_condition[id],
+    ].entries()) {
+      const percent = ((100 * count.passed) / count.total).toLocaleString(
+        "en-US",
+        { maximumFractionDigits: 2 },
+      );
+      assert.equal(
+        await bars.nth(series).locator("b").textContent(),
+        count.passed + "/" + count.total + " (" + percent + "%)",
+      );
+    }
+  }
+  for (const summary of await page.locator(".previews summary").all()) {
+    await summary.hover();
+    assert.equal(await summary.evaluate(el => el.parentElement.open), false);
+    await summary.focus();
+    await page.keyboard.press("Enter");
+    assert.ok(await summary.evaluate((el) => el.parentElement.open));
+    await page.keyboard.press("Space");
+    assert.equal(await summary.evaluate(el => el.parentElement.open), false);
+    await summary.click();
+    assert.ok(await summary.evaluate(el => el.parentElement.open));
+  }
+  for (const theme of ["light", "dark"]) {
+    await page.emulateMedia({ colorScheme: theme });
+    await page.evaluate(
+      (t) => (document.documentElement.dataset.theme = t),
+      theme,
+    );
+    for (const width of [1440, 390, 320]) {
+      await page.setViewportSize({ width, height: 900 });
+      await page.locator(".test-figure").scrollIntoViewIfNeeded();
+      assert.ok(
+        await page.evaluate(
+          () => document.documentElement.scrollWidth <= innerWidth,
+        ),
+      );
+      if (width !== 320) await snap("test-inclusion-" + width + "-" + theme);
+      if (theme === "light" && width !== 320) {
+        for (const diagram of ["layers", "repository", "methodology"]) {
+          await page.locator("." + diagram).screenshot({path: ".review/" + diagram + "-" + width + ".png", animations: "disabled"});
+        }
+      }
+    }
+  }
+  const targets = new Set();
+  for (const route of ["evaluation", "about"]) {
+    await visit(route);
+    for (const href of await page
+      .locator("main a")
+      .evaluateAll((links) => links.map((el) => el.href)))
+      targets.add(href);
+  }
+  for (const href of targets) {
+    if (href.startsWith(base + "#/")) {
+      await page.goto(href);
+      assert.notEqual(await page.locator("h1").innerText(), "Page unavailable");
+    }
+    const artifact = href.match(
+      /^https:\/\/github\.com\/salviyabalami\/labquill\/(blob|tree)\/main\/(.+)$/,
+    );
+    if (artifact)
+      assert.equal(
+        (await stat("../" + artifact[2])).isFile(),
+        artifact[1] === "blob",
+      );
   }
   assert.deepEqual(errors, []);
   console.log(

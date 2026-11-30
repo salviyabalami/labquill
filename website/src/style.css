@@ -5,7 +5,8 @@
   --primary-bg: #086f78;
   --primary-ink: #fff;
   --failure: #994b39;
-  --success: #146851 --bg: #f8fafc;
+  --success: #146851;
+  --bg: #f8fafc;
   --surface: #fff;
   --text: #10283e;
   --muted: #475569;
@@ -23,7 +24,8 @@
   --primary-bg: #97e6cd;
   --primary-ink: #102b2c;
   --failure: #efa38f;
-  --success: #94dfbf --bg: #0d1724;
+  --success: #94dfbf;
+  --bg: #0d1724;
   --surface: #152538;
   --text: #f8fafc;
   --muted: #b4c4d4;
