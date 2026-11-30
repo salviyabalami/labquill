@@ -1,0 +1,27 @@
+{
+  "schema_version": 2,
+  "experiment_id": "labquill-v2",
+  "model": "gpt-6",
+  "reasoning_effort": "light",
+  "codex_cli_version": "0.172.0",
+  "python_version": "3.12.4",
+  "seed": 143,
+  "tasks": [
+    "multi_experiment_analysis",
+    "adaptive_integration",
+    "sir_simulation"
+  ],
+  "conditions": [
+    "A",
+    "B",
+    "C"
+  ],
+  "trials_per_cell": 3,
+  "fallback_trials_per_cell": 3,
+  "max_workers": 3,
+  "generation_timeout_seconds": 300,
+  "evaluation_timeout_seconds_per_test": 30,
+  "tests_per_task": 20,
+  "network_for_generated_code": false,
+  "allow_human_intervention": false
+}

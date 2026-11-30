@@ -1,0 +1,173 @@
+{
+  "schema_version": 1,
+  "experiment_id": "labquill-v2-prompt-only",
+  "status": "complete",
+  "method": "prompt-only",
+  "model": "GPT-6",
+  "reasoning": "Light",
+  "tasks": [
+    "multi_experiment_analysis",
+    "adaptive_integration",
+    "sir_simulation"
+  ],
+  "repetitions_per_task_condition": 3,
+  "cases_per_implementation": {
+    "normal": 8,
+    "edge": 7,
+    "invalid": 5
+  },
+  "primary": {
+    "planned_implementations": 27,
+    "evaluated_implementations": 27,
+    "generation_failures": 0,
+    "infrastructure_failures": 0,
+    "failed_cases": 20,
+    "overall": {
+      "cases": {
+        "passed": 520,
+        "total": 540
+      },
+      "normal": {
+        "passed": 208,
+        "total": 216
+      },
+      "edge": {
+        "passed": 182,
+        "total": 189
+      },
+      "invalid": {
+        "passed": 130,
+        "total": 135
+      },
+      "robustness": {
+        "passed": 312,
+        "total": 324
+      },
+      "perfect_implementations": {
+        "passed": 26,
+        "total": 27
+      },
+      "implementations_with_development_tests": {
+        "passed": 17,
+        "total": 27
+      }
+    },
+    "conditions": {
+      "A": {
+        "cases": {
+          "passed": 160,
+          "total": 180
+        },
+        "normal": {
+          "passed": 64,
+          "total": 72
+        },
+        "edge": {
+          "passed": 56,
+          "total": 63
+        },
+        "invalid": {
+          "passed": 40,
+          "total": 45
+        },
+        "robustness": {
+          "passed": 96,
+          "total": 108
+        },
+        "perfect_implementations": {
+          "passed": 8,
+          "total": 9
+        },
+        "implementations_with_development_tests": {
+          "passed": 0,
+          "total": 9
+        }
+      },
+      "B": {
+        "cases": {
+          "passed": 180,
+          "total": 180
+        },
+        "normal": {
+          "passed": 72,
+          "total": 72
+        },
+        "edge": {
+          "passed": 63,
+          "total": 63
+        },
+        "invalid": {
+          "passed": 45,
+          "total": 45
+        },
+        "robustness": {
+          "passed": 108,
+          "total": 108
+        },
+        "perfect_implementations": {
+          "passed": 9,
+          "total": 9
+        },
+        "implementations_with_development_tests": {
+          "passed": 8,
+          "total": 9
+        }
+      },
+      "C": {
+        "cases": {
+          "passed": 180,
+          "total": 180
+        },
+        "normal": {
+          "passed": 72,
+          "total": 72
+        },
+        "edge": {
+          "passed": 63,
+          "total": 63
+        },
+        "invalid": {
+          "passed": 45,
+          "total": 45
+        },
+        "robustness": {
+          "passed": 108,
+          "total": 108
+        },
+        "perfect_implementations": {
+          "passed": 9,
+          "total": 9
+        },
+        "implementations_with_development_tests": {
+          "passed": 9,
+          "total": 9
+        }
+      }
+    }
+  },
+  "post_hoc_formatting_sensitivity": {
+    "run_id": "multi_experiment_analysis-A-03",
+    "original_cases": {
+      "passed": 0,
+      "total": 20
+    },
+    "diagnostic_cases": {
+      "passed": 20,
+      "total": 20
+    },
+    "adjusted_cases_by_condition": {
+      "A": {
+        "passed": 180,
+        "total": 180
+      },
+      "B": {
+        "passed": 180,
+        "total": 180
+      },
+      "C": {
+        "passed": 180,
+        "total": 180
+      }
+    }
+  }
+}

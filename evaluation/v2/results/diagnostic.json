@@ -1,0 +1,42 @@
+{
+  "schema_version": 1,
+  "analysis": "post_hoc_formatting_sensitivity",
+  "modification": "Removed two trailing backticks only",
+  "run_id": "multi_experiment_analysis-A-03",
+  "original_cases": {
+    "passed": 0,
+    "total": 20
+  },
+  "diagnostic_cases": {
+    "passed": 20,
+    "total": 20
+  },
+  "adjusted_cases_by_condition": {
+    "A": {
+      "passed": 180,
+      "total": 180
+    },
+    "B": {
+      "passed": 180,
+      "total": 180
+    },
+    "C": {
+      "passed": 180,
+      "total": 180
+    }
+  },
+  "diagnostic_cases_by_category": {
+    "normal": {
+      "passed": 8,
+      "total": 8
+    },
+    "edge": {
+      "passed": 7,
+      "total": 7
+    },
+    "invalid": {
+      "passed": 5,
+      "total": 5
+    }
+  }
+}

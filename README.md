@@ -10,10 +10,11 @@ Labquill is an open-source Caltech CS 143 special project helping scientists use
 - [Agent instructions](toolkit/AGENTS.md) — copy into a compatible agent's project root
 - [Python starter](toolkit/python-starter/README.md)
 - [Experiment setup and verification](evaluation/README.md)
+- [Research evaluation results](evaluation/v2/SUMMARY.md) and [full report](evaluation/v2/REPORT.md)
 - [Researcher checklist](toolkit/CHECKLIST.md)
 - [References](docs/REFERENCES.md)
 
 ## Development
-See [project specification](docs/PROJECT_SPEC.md), [website specification](docs/WEBSITE_SPEC.md), and [draft evaluation protocol](evaluation/EXPERIMENT_PROTOCOL.md). Website implementation and scored experimental results are pending. No effectiveness claims have been established.
+See the [project specification](docs/PROJECT_SPEC.md) and [website specification](docs/WEBSITE_SPEC.md). The exploratory v2 study is complete, with its [protocol and public results](evaluation/v2/README.md) available for review.
 
 Use feature branches and review pull requests before merging. MIT license; see LICENSE.

@@ -1,5 +1,7 @@
 # Prepare and evaluate scientific Python artifacts
 
+The [v2 results summary](v2/SUMMARY.md) and [research report](v2/REPORT.md) document the completed prompt-only study. See the [v2 study README](v2/README.md) for its exact inputs, qualification procedure, and public data.
+
 The active CLI prepares packets, imports researcher-collected files and runs independent Docker evaluation. It has no model client. Use a trusted operator account, Python 3.11+ with pytest, and a local Docker daemon. Run commands from the checkout. Store the suite, submissions, original packets and results in separate private physical directories outside the checkout. Only give a generator its assigned packet. The packet directory is a preparation convenience and provides no isolation.
 
 ## Local calibration on macOS
@@ -43,7 +45,7 @@ PY
 
 ## Preparing a scientific study
 
-Choose a new private `BENCH` directory for each study. Supply the selected, pinned configuration, dated protocol decision and a distinct experiment ID. For prompt-only work, supply the approved verbatim `A.md`, `B.md`, and `C.md` as files in `$BENCH/treatments`. Run one preparation command for the chosen method.
+Choose a new private `BENCH` directory for each study. Supply the selected, pinned configuration, dated protocol decision and a distinct experiment ID. For the v1 prompt-only setup, supply the approved verbatim `A.md`, `B.md`, and `C.md` as files in `$BENCH/treatments`. The [v2 setup](v2/README.md#reproduce-the-experiment) uses nine task-specific treatment files. Run one preparation command for the chosen method.
 
 ```sh
 "$PY" -m evaluation.run prepare --method prompt-only --treatments "$BENCH/treatments" \
@@ -73,7 +75,7 @@ After all sessions close, collect from a stable operator-controlled inbox. The i
 
 Append `--resume` to the evaluation command after an interruption. The evaluator checks the frozen framework, batch, image and suite, reaps leased containers, verifies Docker isolation and timeout, and for scientific studies revalidates private references and targeted mutants. Completed runs are skipped. Evaluation infrastructure failures can be retried against the same source. A coordinator lock prevents concurrent scoring of one batch. Evaluation is serial; seeded generation order remains available in the plan.
 
-Reports retain the existing `run_results.csv`, `test_results.csv`, and `summary.json` schema. Missing source after a generation failure contributes zero passes across the scheduled cases. Timed-out sources with partial work are scored as collected. Infrastructure losses have a separate count and leave coverage partial. JSON null and empty CSV fields denote unavailable measurements. The summary experiment ID includes the method. Preserve batch provenance with exports and keep calibration separate. Only publish reviewed aggregate results.
+Reports retain the existing `run_results.csv`, `test_results.csv`, and `summary.json` schema. Missing source after a generation failure contributes zero passes across the scheduled cases. Timed-out sources with partial work are scored as collected. Infrastructure losses have a separate count and leave coverage partial. JSON null and empty CSV fields denote unavailable measurements. The summary experiment ID includes the method. Preserve batch provenance with exports and keep calibration separate. Publish only reviewed, sanitized exports. The [v2 report](v2/REPORT.md#public-artifacts-and-verification) lists the public data allowlist.
 
 ## Dependency audit and verification
 
@@ -86,4 +88,4 @@ Reports retain the existing `run_results.csv`, `test_results.csv`, and `summary.
 | Retired native generation | Authenticated launcher, Seatbelt profiles and qualification probes. A detached child wrote after termination during verification. |
 | Retired shared generation code | Agent event parser, live scheduler/retry path, pilot authorization files, workspace inventory and generation-only tests. The previous implementation and safeguards are preserved in a reviewed local pre-removal archive. |
 
-Run public regressions with `python -m pytest -q evaluation/tests toolkit/python-starter/tests`. The scientific task contracts, expected results, reporting definitions and private suite are unchanged. The original design and proposed study methods are in [the protocol](EXPERIMENT_PROTOCOL.md).
+Run public regressions with `python -m pytest -q evaluation/tests toolkit/python-starter/tests`. The [original v1 proposal](EXPERIMENT_PROTOCOL.md) documents earlier study designs. The [frozen v2 protocol](v2/PROTOCOL.md) describes the study that was completed.

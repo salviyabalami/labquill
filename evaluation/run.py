@@ -30,9 +30,14 @@ def disjoint(*paths):
 
 
 def packet(job, treatments):
-    contract, prompt = inputs(job.task, job.condition)
     if treatments:
-        return contract, treatments[job.condition].encode() + b"\n\n" + contract, {}
+        from .engine.sandbox import contract_for
+        contract = contract_for(job.task)
+        treatment = treatments[job.condition]
+        if isinstance(treatment, dict):
+            treatment = treatment[job.task]
+        return contract, treatment.encode() + b"\n\n" + contract, {}
+    contract, prompt = inputs(job.task, job.condition)
     return contract, prompt, starter() if job.condition == "C" else {}
 
 
@@ -40,8 +45,13 @@ def plan(cfg, method, protocol, treatments):
     if (method == "prompt-only" and set(treatments) != set(cfg["conditions"])
             or method != "prompt-only" and treatments):
         raise ValueError("treatments do not match the designated method")
+    if cfg["schema_version"] == 2:
+        if method != "prompt-only":
+            raise ValueError("benchmark v2 supports only prompt-only collection")
+        if any(not isinstance(t, dict) or set(t) != set(cfg["tasks"]) or not all(isinstance(x, str) and x.strip() for x in t.values()) for t in treatments.values()):
+            raise ValueError("v2 requires a nonempty treatment for each task and condition")
     jobs = schedule(cfg, method == "calibration")
-    _, _, files = gates.public_inputs()
+    _, _, files = gates.public_inputs(cfg)
     return dict(config=cfg, method=method, treatments=treatments, protocol_sha256=digest(protocol),
                 schedule=[j.id for j in jobs], hashes={k: digest(v) for k, v in files.items()})
 
@@ -62,10 +72,13 @@ def prepare_packets(args):
         if not args.treatments:
             raise ValueError("prompt-only preparation requires frozen A.md, B.md and C.md treatments")
         for condition in cfg["conditions"]:
-            text = regular(args.treatments / (condition + ".md")).decode()
-            if not text.strip():
-                raise ValueError("empty treatment")
-            treatments[condition] = text
+            if cfg["schema_version"] == 2:
+                treatments[condition] = {task: regular(args.treatments / (task + "-" + condition + ".md")).decode() for task in cfg["tasks"]}
+            else:
+                text = regular(args.treatments / (condition + ".md")).decode()
+                if not text.strip():
+                    raise ValueError("empty treatment")
+                treatments[condition] = text
     elif args.treatments:
         raise ValueError("only prompt-only studies supply treatment text")
     root = outside(args.packets)
@@ -194,14 +207,14 @@ def score(args):
         disjoint(private, root)
         if private.stat().st_uid != os.getuid() or stat.S_IMODE(private.stat().st_mode) & 0o077:
             raise ValueError("private suite requires an owner-only directory")
-        cases, receipt = gates.private_suite(private)
+        cases, receipt = gates.private_suite(private, cfg)
     elif args.private_eval_dir or args.authorize_scored:
         raise ValueError("calibration uses only the public conversion cases")
     with output_lock(root, args.resume, imported=True):
         backend = DockerEvaluation({"image": args.image}, root / "leases")
         backend.recover()
         fingerprint = freeze(root, dict(batch=digest(batch_bytes), image=backend.image, suite=receipt),
-                             gates.public_inputs()[2], args.resume)
+                             gates.public_inputs(cfg)[2], args.resume)
         with tempfile.TemporaryDirectory() as temp:
             canary = Path(temp) / "private-canary"
             canary.touch()

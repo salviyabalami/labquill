@@ -1,0 +1,62 @@
+{
+  "schema_version": 1,
+  "recorded_freeze_at": "2026-11-29T22:54:28.421583-08:00",
+  "git_commit": "2156ad15035d5e3c4a6588142d6c6554accf69e1",
+  "docker_image_id": "sha256:5bd1c75748eb21b74ee1f5bbe44f62f5c45eef327e264f95891df95a13e2a4fd",
+  "evaluator_python_version": "3.12.4",
+  "qualification": {
+    "status": "passed",
+    "reference_cases_passed_by_task": {
+      "adaptive_integration": 20,
+      "multi_experiment_analysis": 20,
+      "sir_simulation": 20
+    },
+    "targeted_mutants_detected": 9
+  },
+  "public_input_sha256": {
+    "evaluation/engine/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "evaluation/engine/config.py": "ef735b6f713385d1b57e408f195c2522c029e2adec3441078ec1af4953501514",
+    "evaluation/engine/evaluator.py": "5cd14f1d34306f92b9f228b7c48df4f282d5095e3f0d306290a2c47b17bfba5c",
+    "evaluation/engine/gates.py": "c21a0b0d8941ecb19284ac6fe97fad3682816b057a038b613b0fb57817239f40",
+    "evaluation/engine/metrics.py": "71e9e28c913a1c7cdbfc665aaf4578e2c6e60d6e801b386d03fef858170fdd15",
+    "evaluation/engine/orchestrator.py": "686961e0fffed05605a0bfc6ef72422527fa7797063bff7b47b69ece7f70985f",
+    "evaluation/engine/process.py": "d19dd117f744c1539c9d70db14a48ec1c5a09d052b2f735ac974db2a73ab5878",
+    "evaluation/engine/reporting.py": "953cf29696a1a0df72fd4c62c7a1ef79af79d948aa46cbd4507aaef178d63580",
+    "evaluation/engine/runtime.py": "687bf0cd375e9bedf4244ff8800d0f9e8c98e4e855dd26631fbe1591ebfff9fc",
+    "evaluation/engine/sandbox.py": "3c8cf944851174a55f9324a68025ea502869ce593c7809b78b22a6302ea5a9da",
+    "evaluation/engine/scientific_checks.py": "a819868ae785c49a5d6dcacc532c391fced3459a70f5699957f71dda74d203a7",
+    "evaluation/engine/supervisor.py": "d441fd49cc261ff9cca072384380133497d0fb23b71aca949d44a99dde70a2b5",
+    "evaluation/engine/worker.py": "0a560c169efdd2ca5cd58beadd5ca14ff8f537aad0061b41a2821af895f092b9",
+    "evaluation/run.py": "e13f02bb0567b0d6e2801dbd2142a32bac0ba959ebe2271aeee1fd6b299a5a53",
+    "evaluation/runtime/Evaluator.Dockerfile": "43d2a51943bb1cff25a1070fd3ab52b62f9385d6e04e0fa4868dea614e0993f5",
+    "evaluation/tasks/adaptive_integration.md": "26ca3b93712bdef419e51db235ae7002fdfc004d49da12cacbf5451fce47477d",
+    "evaluation/tasks/multi_experiment_analysis.md": "97b148196ec26fa311df45a39f00135d11e30e8b384751c2f01a802fcb73c5bb",
+    "evaluation/tasks/sir_simulation.md": "a84e4f299469a1ab05ee888273e3b2e10a44b931a94cc82e683e73ae7eb9faf5",
+    "evaluation/v2/PROTOCOL.md": "49a8337f777ddad9336eecd4517f56e7f9788df609138af652e1e28fb20425e8",
+    "evaluation/v2/treatments/adaptive_integration-A.md": "7ec65d9b5009abf24df9ac45fd5ce58267e38109eed5d17d2d243489d42b2877",
+    "evaluation/v2/treatments/adaptive_integration-B.md": "db964602ed64635225f13ed47447dbf31af6c08437d9ce1c49369b6223fea875",
+    "evaluation/v2/treatments/adaptive_integration-C.md": "3b91103084d1d823ec1b592d097d67f0bc8b93da50b6b09148d2326c8004d972",
+    "evaluation/v2/treatments/multi_experiment_analysis-A.md": "7ec65d9b5009abf24df9ac45fd5ce58267e38109eed5d17d2d243489d42b2877",
+    "evaluation/v2/treatments/multi_experiment_analysis-B.md": "623bc8d1140d96d2b94844333994bf2ba80e038c3c02699980121f60514dcd2f",
+    "evaluation/v2/treatments/multi_experiment_analysis-C.md": "f4b53e8973035740ec516e8c00ff337677b41c305483be2d03e745826e3995c5",
+    "evaluation/v2/treatments/sir_simulation-A.md": "7ec65d9b5009abf24df9ac45fd5ce58267e38109eed5d17d2d243489d42b2877",
+    "evaluation/v2/treatments/sir_simulation-B.md": "db964602ed64635225f13ed47447dbf31af6c08437d9ce1c49369b6223fea875",
+    "evaluation/v2/treatments/sir_simulation-C.md": "3b91103084d1d823ec1b592d097d67f0bc8b93da50b6b09148d2326c8004d972",
+    "toolkit/AGENTS.md": "eb79b2e78c82c51b31503787b181de2ce03cfdbb7951fc12d7b043417b8d16ff",
+    "toolkit/prompts.json": "9cece5881287c9a3149abe400a2ffd929aab7691bced22c0244072b8f64d51e4"
+  },
+  "source_record_sha256": {
+    "config.json": "e966572aa0f650e52d1b4f8e01014e938d27ec3170be8199e51d6cf1273c71c1",
+    "protocol.md": "49a8337f777ddad9336eecd4517f56e7f9788df609138af652e1e28fb20425e8",
+    "packets/plan.json": "71720c3996be5c967ff78582e85242b64fbdff248bb8c7328f77cdf0d0140d09",
+    "qualification-final/qualification.json": "38608fc56de921a8339a91c7ae166cca383139c3d104ef7cb3e69d2593ad767f",
+    "freeze.json": "4b3b6b0ec0295d43db438aad5544b21d2558bb6abfc156583473902585d8b23f",
+    "collection_tracker.csv": "68b161e88168391bf9b2004884a900622ecf71353fee3ab657c485ba44a77508",
+    "results/batch.json": "84751657e6d87c570cc0f0f06a09c0917271b877fe1506d22d7b5c1236c93d2a",
+    "results/freeze.json": "09114201b2fc48896fcdac52504966aeef0388390ee1f18f7cf42124aee64c02",
+    "results/summary.json": "c61dd0afbbaadec673d387cb50bc4eedc7be4c2bc5b0360056195b8549a3c85f",
+    "results/run_results.csv": "f6fce21af59c807110b50181f17611509651ebc573d669594a8183326c4c20f2",
+    "results/test_results.csv": "4b4809b0bd94226744f515a05087c06a1b26a6f54795b88446610ffe4f522a9d",
+    "diagnostic-A-03/diagnostic_results.json": "aeed21b419a798b4307655b9497ce14f9e7ae2d0848fac7083e082f7104cdd07"
+  }
+}
