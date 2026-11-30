@@ -1,10 +1,10 @@
 # Benchmark v2
 
-The prompt-only v2 study is complete. It evaluated 27 implementations from GPT-6 with Light reasoning against 540 independent benchmark cases. The original batch passed 520 cases. [Results summary](SUMMARY.md) · [Research report](REPORT.md)
+The prompt-only v2 study is complete. It evaluated 27 implementations from GPT-6 with Light reasoning across 540 benchmark case evaluations (20 per implementation). The original batch passed 520 cases. [Results summary](SUMMARY.md) · [Research report](REPORT.md)
 
 ## Public data
 
-- [Aggregated results JSON](results/public-results.json) for the repository and future website use
+- [Aggregated results JSON](results/public-results.json) used by the live website
 - [Original per-implementation results](results/runs.csv)
 - [Post-hoc formatting sensitivity analysis](results/diagnostic.json)
 - [Qualification and SHA-256 provenance](results/provenance.json)
