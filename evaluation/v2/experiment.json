@@ -1,10 +1,10 @@
 {
   "schema_version": 2,
   "experiment_id": "labquill-v2",
-  "model": null,
-  "reasoning_effort": null,
+  "model": "gpt-6",
+  "reasoning_effort": "light",
   "codex_cli_version": "0.172.0",
-  "python_version": null,
+  "python_version": "3.12.4",
   "seed": 143,
   "tasks": [
     "multi_experiment_analysis",
