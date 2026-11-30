@@ -33,7 +33,10 @@ def packet(job, treatments):
     if treatments:
         from .engine.sandbox import contract_for
         contract = contract_for(job.task)
-        return contract, treatments[job.condition].encode() + b"\n\n" + contract, {}
+        treatment = treatments[job.condition]
+        if isinstance(treatment, dict):
+            treatment = treatment[job.task]
+        return contract, treatment.encode() + b"\n\n" + contract, {}
     contract, prompt = inputs(job.task, job.condition)
     return contract, prompt, starter() if job.condition == "C" else {}
 
@@ -42,8 +45,11 @@ def plan(cfg, method, protocol, treatments):
     if (method == "prompt-only" and set(treatments) != set(cfg["conditions"])
             or method != "prompt-only" and treatments):
         raise ValueError("treatments do not match the designated method")
-    if cfg["schema_version"] == 2 and method != "prompt-only":
-        raise ValueError("benchmark v2 supports only prompt-only collection")
+    if cfg["schema_version"] == 2:
+        if method != "prompt-only":
+            raise ValueError("benchmark v2 supports only prompt-only collection")
+        if any(not isinstance(t, dict) or set(t) != set(cfg["tasks"]) or not all(isinstance(x, str) and x.strip() for x in t.values()) for t in treatments.values()):
+            raise ValueError("v2 requires a nonempty treatment for each task and condition")
     jobs = schedule(cfg, method == "calibration")
     _, _, files = gates.public_inputs(cfg)
     return dict(config=cfg, method=method, treatments=treatments, protocol_sha256=digest(protocol),
@@ -66,10 +72,13 @@ def prepare_packets(args):
         if not args.treatments:
             raise ValueError("prompt-only preparation requires frozen A.md, B.md and C.md treatments")
         for condition in cfg["conditions"]:
-            text = regular(args.treatments / (condition + ".md")).decode()
-            if not text.strip():
-                raise ValueError("empty treatment")
-            treatments[condition] = text
+            if cfg["schema_version"] == 2:
+                treatments[condition] = {task: regular(args.treatments / (task + "-" + condition + ".md")).decode() for task in cfg["tasks"]}
+            else:
+                text = regular(args.treatments / (condition + ".md")).decode()
+                if not text.strip():
+                    raise ValueError("empty treatment")
+                treatments[condition] = text
     elif args.treatments:
         raise ValueError("only prompt-only studies supply treatment text")
     root = outside(args.packets)
