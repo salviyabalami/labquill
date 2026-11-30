@@ -28,9 +28,6 @@ function App() {
     document.documentElement.dataset.theme = dark ? "dark" : "light";
   }, [dark]);
   useEffect(() => {
-    document.title =
-      (document.querySelector("h1")?.textContent ||
-        "Scientific software engineering") + " | labquill.";
     if (lastPath.current !== pathname) {
       main.current?.focus({ preventScroll: true });
       window.scrollTo(0, 0);

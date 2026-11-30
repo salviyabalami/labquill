@@ -30,7 +30,7 @@ The production preview defaults to http://localhost:4173/labquill/. The optional
 
 `scripts/prepare.py` runs before development, type checking, tests and builds. It validates the canonical prompt and checklist inputs, reads the engineering pillars and references, uses the repository Markdown renderer for downloads, and constructs a deterministic starter ZIP from an explicit file list. Run `npm run content` after editing source material during a development session. Generated content, downloads and bundles are ignored. Only theme preference and checked item names are saved in browser storage. Prompt drafts stay in React state and clear when the editor is left or reloaded.
 
-The Evaluation page has a dedicated findings component in `src/Study.tsx`. To publish future results, review an aggregate export, check its study identifier, coverage and denominators, then map the approved fields into that component. The build reads no evaluation directories.
+The Evaluation page imports the reviewed aggregate counts from `evaluation/v2/results/public-results.json` at build time. The original and diagnostic series retain separate keys. The remaining research artifacts are linked on GitHub.
 
 ## GitHub Pages
 
