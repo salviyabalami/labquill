@@ -4,6 +4,10 @@ The [v2 results summary](v2/SUMMARY.md) and [research report](v2/REPORT.md) docu
 
 The active CLI prepares packets, imports researcher-collected files and runs independent Docker evaluation. It has no model client. Use a trusted operator account, Python 3.11+ with pytest, and a local Docker daemon. Run commands from the checkout. Store the suite, submissions, original packets and results in separate private physical directories outside the checkout. Only give a generator its assigned packet. The packet directory is a preparation convenience and provides no isolation.
 
+## Reading the research history
+
+The completed study used the [v2 protocol and treatments](v2/README.md). The [v1 proposal](EXPERIMENT_PROTOCOL.md), [autonomous implementation specification](IMPLEMENTATION_SPEC.md) and [original prompt construction rules](prompts/README.md) document earlier designs. The framework includes the historical prompt README and Python starter in its v1 input hashes. Keep those inputs intact when comparing records.
+
 ## Local calibration on macOS
 
 For the verified local installation, choose a fresh directory and inspect the installed evaluator image. On a new machine, build the standalone recipe first with `docker build --build-arg PYTHON_VERSION=3.12.4 -t labquill-evaluator:3.12.4 - < evaluation/runtime/Evaluator.Dockerfile`. Use the same full Python version in the configuration.
@@ -11,7 +15,7 @@ For the verified local installation, choose a fresh directory and inspect the in
 ```sh
 umask 077
 export BENCH="$(mktemp -d "$HOME/labquill-artifacts.XXXXXXXX")"
-export PY=/opt/anaconda3/bin/python
+export PY=python3
 export DOCKER=/Applications/Docker.app/Contents/Resources/bin/docker
 export IMAGE="$("$DOCKER" --host "unix://$HOME/.docker/run/docker.sock" image inspect --format '{{.Id}}' labquill-evaluator:3.12.4)"
 "$PY" - <<'PY'
