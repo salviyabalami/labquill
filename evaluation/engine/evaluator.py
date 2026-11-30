@@ -43,7 +43,7 @@ def manifest(data: bytes, cfg=None) -> dict:
                 raise ValueError("invalid or duplicate private case ID")
             ids.add(key)
             for vector in case["vectors"]:
-                if set(vector) != {"input", "expect"} or set(vector["expect"]) not in ({"value"}, {"raises"}):
+                if set(vector) != {"input", "expect"} or set(vector["expect"]) not in (({"adaptive"}, {"raises"}) if task == "adaptive_integration" else ({"value"}, {"raises"})):
                     raise ValueError("invalid private vector")
                 if set(vector["input"]) != ({"csv"} if task in ("data_analysis", "multi_experiment_analysis") else {"args"}):
                     raise ValueError("invalid private input")
@@ -62,6 +62,50 @@ def matches(actual, expected) -> bool:
     return actual == expected
 
 
+def adaptive_matches(actual, vector):
+    """Compare scientific behavior, not one reference's subdivision sequence."""
+    expected = vector["expect"]
+    args = vector["input"]["args"]
+    calls = actual.get("calls")
+    payload = {k: v for k, v in actual.items() if k != "calls"}
+    if "raises" in expected:
+        return matches(payload, expected)
+    if set(actual) != {"calls", "value"} or type(calls) is not list:
+        return False
+    if any(type(x) not in (int, float) or not math.isfinite(x) for x in calls):
+        return False
+    _, a, b, atol, rtol, budget = args
+    if len(calls) > budget or len(set(calls)) != len(calls):
+        return False
+    if any(not min(a,b) <= x <= max(a,b) for x in calls):
+        return False
+    value = actual["value"]
+    if type(value) is not dict or set(value) != {"$dict"}:
+        return False
+    v = value["$dict"]
+    if type(v) is not dict or set(v) != {"estimate", "estimated_error", "evaluations", "converged"}:
+        return False
+    est, err, n, converged = (v[k] for k in ("estimate","estimated_error","evaluations","converged"))
+    if type(est) is not float or type(err) is not float or type(n) is not int or type(converged) is not bool:
+        return False
+    if not math.isfinite(est) or not math.isfinite(err) or err < 0 or n != len(calls):
+        return False
+    target = expected["adaptive"]
+    if converged != target["converged"]:
+        return False
+    if a == b or budget < 5 or target.get("sentinel", False):
+        return n == 0 and est == err == 0.0
+    if n < 5 or not all(x in calls for x in (min(a,b), max(a,b))):
+        return False
+    criterion = err <= max(atol, rtol*abs(est))
+    if converged != criterion:
+        return False
+    if not converged:
+        # Exhaustion fixture allows exactly one full initial refined estimate.
+        return n == budget and math.isclose(est, target["estimate"], rel_tol=1e-9, abs_tol=1e-12) and math.isclose(err, target["error"], rel_tol=1e-9, abs_tol=1e-12)
+    return abs(est-target["integral"]) <= target["accuracy"]
+
+
 def verdict(task, observations, vectors):
     if type(observations) is not list or len(observations) != len(vectors):
         return "invalid_output"
@@ -70,6 +114,10 @@ def verdict(task, observations, vectors):
             return "invalid_output"
         if actual.get("execution_failure") in ("crash", "invalid_output"):
             return actual["execution_failure"]
+        if task == "adaptive_integration":
+            if not adaptive_matches(actual, vector):
+                return "wrong_output"
+            continue
         if not matches(actual, vector["expect"]):
             if "raises" in actual:
                 return "wrong_exception"
