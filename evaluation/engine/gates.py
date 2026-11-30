@@ -8,19 +8,29 @@ from .runtime import ENGINE, InfrastructureError
 from .sandbox import PILOT, ROOT, TOOLKIT, digest, inputs, regular, starter
 
 
-def private_suite(directory):
+def private_suite(directory, cfg=None):
+    tasks = TASKS if cfg is None else cfg["tasks"]
     receipt = json.loads(regular(directory / "validated.json"))
     required = {"manifest.json", "mutants.json", "test_science.py", "validate.py"}
-    required.update(name + t + ".py" for name in ("", "mutant_") for t in TASKS)
+    required.update(name + t + ".py" for name in ("", "mutant_") for t in tasks)
     if not isinstance(receipt, dict) or not required.issubset(receipt):
         raise ValueError("private validation receipt is incomplete")
     for name, expected in receipt.items():
         if Path(name).name != name or digest(regular(directory / name)) != expected:
             raise ValueError("private validation receipt does not match suite")
-    return manifest(regular(directory / "manifest.json")), receipt
+    return manifest(regular(directory / "manifest.json"), cfg), receipt
 
 
-def public_inputs():
+def public_inputs(cfg=None):
+    if cfg is not None and cfg["schema_version"] == 2:
+        from .sandbox import contract_for
+        files = {f"tasks/{t}.md": contract_for(t) for t in cfg["tasks"]}
+        for name in ["run.py", "runtime/Evaluator.Dockerfile", "v2/PROTOCOL.md",
+                     *(p.relative_to(ROOT / "evaluation").as_posix() for p in ENGINE.glob("*.py"))]:
+            files["framework/" + name] = regular(ROOT / "evaluation" / name)
+        files["prompts.json"] = regular(TOOLKIT / "prompts.json")
+        files["researcher_AGENTS.md"] = regular(TOOLKIT / "AGENTS.md")
+        return {}, {}, files
     resources = starter()
     rendered = {(t, c): inputs(t, c) for t in [*TASKS, PILOT] for c in CONDITIONS}
     files = {"starter/" + n: b for n, b in resources.items()}

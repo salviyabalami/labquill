@@ -30,9 +30,11 @@ def disjoint(*paths):
 
 
 def packet(job, treatments):
-    contract, prompt = inputs(job.task, job.condition)
     if treatments:
+        from .engine.sandbox import contract_for
+        contract = contract_for(job.task)
         return contract, treatments[job.condition].encode() + b"\n\n" + contract, {}
+    contract, prompt = inputs(job.task, job.condition)
     return contract, prompt, starter() if job.condition == "C" else {}
 
 
@@ -40,8 +42,10 @@ def plan(cfg, method, protocol, treatments):
     if (method == "prompt-only" and set(treatments) != set(cfg["conditions"])
             or method != "prompt-only" and treatments):
         raise ValueError("treatments do not match the designated method")
+    if cfg["schema_version"] == 2 and method != "prompt-only":
+        raise ValueError("benchmark v2 supports only prompt-only collection")
     jobs = schedule(cfg, method == "calibration")
-    _, _, files = gates.public_inputs()
+    _, _, files = gates.public_inputs(cfg)
     return dict(config=cfg, method=method, treatments=treatments, protocol_sha256=digest(protocol),
                 schedule=[j.id for j in jobs], hashes={k: digest(v) for k, v in files.items()})
 
@@ -194,14 +198,14 @@ def score(args):
         disjoint(private, root)
         if private.stat().st_uid != os.getuid() or stat.S_IMODE(private.stat().st_mode) & 0o077:
             raise ValueError("private suite requires an owner-only directory")
-        cases, receipt = gates.private_suite(private)
+        cases, receipt = gates.private_suite(private, cfg)
     elif args.private_eval_dir or args.authorize_scored:
         raise ValueError("calibration uses only the public conversion cases")
     with output_lock(root, args.resume, imported=True):
         backend = DockerEvaluation({"image": args.image}, root / "leases")
         backend.recover()
         fingerprint = freeze(root, dict(batch=digest(batch_bytes), image=backend.image, suite=receipt),
-                             gates.public_inputs()[2], args.resume)
+                             gates.public_inputs(cfg)[2], args.resume)
         with tempfile.TemporaryDirectory() as temp:
             canary = Path(temp) / "private-canary"
             canary.touch()

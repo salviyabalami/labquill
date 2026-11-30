@@ -78,6 +78,13 @@ def starter() -> dict[str, bytes]:
     return files
 
 
+def contract_for(task: str) -> bytes:
+    from .config import TASKS, V2_TASKS
+    if task not in (*TASKS, *V2_TASKS, PILOT):
+        raise ValueError("unknown task")
+    return CALIBRATION if task == PILOT else regular(ROOT / "evaluation/tasks" / (task + ".md"))
+
+
 def inputs(task: str, condition: str) -> tuple[bytes, bytes]:
     if task not in ("data_analysis", "numerical_integration", "decay_simulation", PILOT):
         raise ValueError("unknown task")

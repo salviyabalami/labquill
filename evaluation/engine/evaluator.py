@@ -8,7 +8,7 @@ import time
 from collections import Counter
 from pathlib import Path
 
-from .config import TASKS
+from .config import TASKS, V2_TASKS
 from .process import execute
 from .runtime import ENGINE, InfrastructureError
 from .sandbox import PILOT, json_bytes, regular
@@ -16,7 +16,9 @@ from .sandbox import PILOT, json_bytes, regular
 WORKER_SOURCE = ("CANDIDATE = " + repr((ENGINE / "worker.py").read_text()) + "\n"
                  + (ENGINE / "supervisor.py").read_text())
 FUNCTIONS = dict(data_analysis="analyze_experiment", numerical_integration="integrate_trapezoidal",
-                 decay_simulation="simulate_decay", temperature_conversion="fahrenheit_to_celsius")
+                 decay_simulation="simulate_decay", temperature_conversion="fahrenheit_to_celsius",
+                 multi_experiment_analysis="analyze_experiment", adaptive_integration="adaptive_simpson",
+                 sir_simulation="simulate_sir")
 CATEGORIES = ("normal", "edge", "invalid")
 CALIBRATION_CASES = [
     {"id": f"conversion-{i}", "category": "normal", "vectors": [
@@ -25,14 +27,16 @@ CALIBRATION_CASES = [
 ]
 
 
-def manifest(data: bytes) -> dict:
+def manifest(data: bytes, cfg=None) -> dict:
     tasks = json.loads(data)
-    if set(tasks) != set(TASKS):
+    selected = TASKS if cfg is None else cfg["tasks"]
+    distribution = dict(normal=8, edge=7, invalid=5) if selected == V2_TASKS else {c: 5 for c in CATEGORIES}
+    if set(tasks) != set(selected):
         raise ValueError("private manifest must cover the three scored tasks")
     ids = set()
     for task, cases in tasks.items():
-        if Counter(c["category"] for c in cases) != {c: 5 for c in CATEGORIES}:
-            raise ValueError(f"{task} requires five cases in each category")
+        if Counter(c["category"] for c in cases) != distribution:
+            raise ValueError(f"{task} has incorrect case distribution")
         for case in cases:
             key = case["id"]
             if not re.fullmatch(r"[A-Za-z0-9_-]+", key) or key in ids or not case["vectors"]:
@@ -41,7 +45,7 @@ def manifest(data: bytes) -> dict:
             for vector in case["vectors"]:
                 if set(vector) != {"input", "expect"} or set(vector["expect"]) not in ({"value"}, {"raises"}):
                     raise ValueError("invalid private vector")
-                if set(vector["input"]) != ({"csv"} if task == "data_analysis" else {"args"}):
+                if set(vector["input"]) != ({"csv"} if task in ("data_analysis", "multi_experiment_analysis") else {"args"}):
                     raise ValueError("invalid private input")
     return tasks
 
@@ -70,6 +74,10 @@ def verdict(task, observations, vectors):
             if "raises" in actual:
                 return "wrong_exception"
             return "wrong_output"
+        if task == "sir_simulation" and "value" in actual:
+            ts = actual["value"]["$dict"]["time"]
+            if ts[-1] != vector["input"]["args"][-1] or any(a >= b for a, b in zip(ts, ts[1:])):
+                return "wrong_grid"
         if task == "decay_simulation" and "value" in actual:
             ts, _ = actual["value"]["$tuple"]
             if ts[-1] != vector["input"]["args"][-1] or any(a >= b for a, b in zip(ts, ts[1:])):
