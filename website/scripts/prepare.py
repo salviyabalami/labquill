@@ -97,6 +97,10 @@ def prepare():
             file.replace(out / file.name)
     dest = SITE / "src/generated"
     dest.mkdir(exist_ok=True)
+    supplement = json.loads(read("evaluation/supplementary/results.json"))
+    public_counts = {"initial": supplement["by_condition"],
+                     "extension": supplement["documentation_extension"]["by_condition"]}
+    (dest / "supplement.json").write_text(json.dumps(public_counts, indent=2) + "\n")
     (dest / "content.json").write_text(json.dumps({"prompts": prompts, "checklist": groups, "pillars": pillars, "references": refs}, indent=2) + "\n")
 
 

@@ -9,15 +9,18 @@ import {
   study,
 } from "./research";
 import {
-  BenchmarkFigure,
+
   GuidanceMatrix,
   ResultsTable,
   TestFigure,
 } from "./ResearchFigures";
+import { EngineeringCharts, SupplementTable } from "./Supplement";
+import {ChartColumn, Waves, Activity} from "lucide-react";
 import content from "./generated/content.json";
 import "./research.css";
 
 const files = repo + "/blob/main/evaluation/v2/";
+const supplement = repo + "/blob/main/evaluation/supplementary/";
 const treatments = repo + "/tree/main/evaluation/v2/treatments";
 const agentFile = repo + "/blob/main/toolkit/AGENTS.md";
 const descriptions = {
@@ -143,133 +146,13 @@ export function Evaluation() {
         ))}
       </div>
 
-      <section>
-        <span className="research-label">Study design</span>
-        <h2>Already capable. Designed to do more.</h2>
-        <p>
-          The model supplies the scientific reasoning and code. Researchers can
-          use Labquill to specify how that code should be built, checked and
-          documented.
-        </p>
-        <div className="condition-grid">
-          {conditions.map((id) => (
-            <div className={"condition tone-" + id} key={id}>
-              <span className="research-label">
-                {id === "A" ? "Without Labquill" : "Labquill-assisted"}
-              </span>
-              <h3>{label(id)}</h3>
-              <p>{descriptions[id]}</p>
-            </div>
-          ))}
-        </div>
-      </section>
-
-      <section>
-        <h2>What Labquill adds</h2>
-        <p>
-          Each Labquill layer adds development guidance, from task-specific
-          checks to shared project standards.
-        </p>
-        <GuidanceMatrix />
-        <h3 className="subhead">Read the instructions behind the comparison</h3>
-        <p>
-          These excerpts appear in the frozen prompts. The experiment’s
-          one-response rules took precedence over directions to ask questions or
-          run checks.
-        </p>
-        <PromptPreviews />
-        <InlineLink href={treatments}>
-          Browse all nine public treatments
-        </InlineLink>
-      </section>
-
-      <section>
-        <span className="research-label">
-          Observed outcome · Development artifacts
-        </span>
-        <h2>From generating code to supporting development.</h2>
-        <p>
-          The clearest difference was whether the assistant supplied development
-          tests alongside its implementation.
-        </p>
-        <TestFigure />
-      </section>
-
-      <section>
-        <span className="research-label">
-          Observed outcome · Scientific benchmark
-        </span>
-        <h2>Building on strong scientific capabilities.</h2>
-        <p>
-          A single baseline submission accounted for the original gap. The study
-          did not establish a general improvement in scientific correctness.
-        </p>
-        <BenchmarkFigure />
-        <aside className="diagnostic-note">
-          <p>
-            <strong>Formatting sensitivity.</strong> Two trailing backticks
-            prevented one baseline implementation from running. Removing only
-            those characters from a diagnostic copy changed its score from{" "}
-            {fraction(diagnostic.original_cases)} to{" "}
-            {fraction(diagnostic.diagnostic_cases)}. All three conditions then
-            passed every benchmark case. The original scores stand. The
-            backticks may have come from generation or clipboard extraction.
-          </p>
-          <InlineLink href={files + "results/diagnostic.json"}>
-            Diagnostic record
-          </InlineLink>
-        </aside>
-      </section>
-
-      <section>
-        <span className="research-label">
-          Intended application · Beyond the benchmark
-        </span>
-        <h2>Guidance that extends beyond a single task.</h2>
-        <p>
-          <strong>Task prompts guide individual implementations.</strong>{" "}
-          AGENTS.md gives compatible coding agents shared standards across
-          repository components and repeated sessions.
-        </p>
-        <figure className="repository">
-          <figcaption>
-            <b>AGENTS.md</b>
-            <span>Shared repository development standards</span>
-          </figcaption>
-          <ul>
-            {[
-              ["Data loading and preprocessing", "P04 · Validate inputs"],
-              ["Numerical simulation", "P05 · Check the method"],
-              ["Statistical analysis", "P04 · Check known examples"],
-              ["Visualization", "Document units and scales"],
-            ].map(([title, detail]) => (
-              <li key={title}>
-                <b>{title}</b>
-                <span>{detail}</span>
-              </li>
-            ))}
-          </ul>
-          <p>Shared testing, documentation and reproducibility practices</p>
-        </figure>
-        <p>
-          Researchers manage branches, coordinate agents and review compliance.
-          How shared instructions support larger, iterative projects remains a
-          question for future evaluation.
-        </p>
-        <div className="actions">
-          <InlineLink href={agentFile}>
-            Read the researcher AGENTS.md
-          </InlineLink>
-          <InlineLink to="/toolkit">Explore the toolkit</InlineLink>
-        </div>
-      </section>
-
       <section className="methodology">
         <h2>How the experiment worked</h2>
-        <p>
-          One model tackled multi-experiment statistical analysis, adaptive
-          Simpson integration and coupled SIR simulation using classical RK4.
-        </p>
+        <div className="science-tasks">{[
+          {Icon:ChartColumn,title:"Multi-experiment statistical analysis",text:"Group observations by experiment and group. Calculate descriptive statistics and uncertainty, count missing measurements and reject invalid records."},
+          {Icon:Waves,title:"Adaptive Simpson integration",text:"Estimate a definite integral and its error. Refine until the tolerance is met or the function-evaluation budget limits convergence."},
+          {Icon:Activity,title:"Coupled SIR simulation",text:"Advance susceptible, infected and recovered populations with classical fourth-order Runge–Kutta. Check numerical accuracy and population conservation."},
+        ].map(({Icon,title,text})=><div key={title}><Icon aria-hidden="true"/><h3>{title}</h3><p>{text}</p></div>)}</div>
         <ol className="research-stages">
           {[
             {
@@ -333,21 +216,136 @@ export function Evaluation() {
           Each <strong>implementation is one experimental unit</strong>. Its{" "}
           {casesPerRun} outcomes are repeated measurements. Evaluator
           qualification passed 60 reference cases and detected nine targeted
-          mutants.
+          mutants. After this frozen benchmark, two exploratory post-hoc assessments examined engineering artifacts, generated test behavior and researcher-facing instructions.
         </p>
         <div className="actions">
           <InlineLink href={files + "PROTOCOL.md"}>Frozen protocol</InlineLink>
           <InlineLink href={files + "REPORT.md"}>Research report</InlineLink>
         </div>
       </section>
+
+      <section>
+        <span className="research-label">Study design</span>
+        <h2>Already capable. Designed to do more.</h2>
+        <p>
+          The model supplies the scientific reasoning and code. Researchers can
+          use Labquill to specify how that code should be built, checked and
+          documented.
+        </p>
+        <div className="condition-grid">
+          {conditions.map((id) => (
+            <div className={"condition tone-" + id} key={id}>
+              <span className="research-label">
+                {id === "A" ? "Without Labquill" : "Labquill-assisted"}
+              </span>
+              <h3>{label(id)}</h3>
+              <p>{descriptions[id]}</p>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      <section>
+        <span className="research-label">
+          Observed outcome · Development artifacts
+        </span>
+        <h2>From generating code to supporting development.</h2>
+        <p>
+          The clearest difference was whether the assistant supplied development
+          tests alongside its implementation.
+        </p>
+        <TestFigure />
+      </section>
+
+      <section>
+        <span className="research-label">
+          Observed outcome · Engineering artifacts
+        </span>
+        <h2>Beyond scientific correctness.</h2>
+        <p>The exploratory supplementary assessments examined what researchers received alongside the implementation: development tests, documentation and instructions for using the code.</p>
+        <EngineeringCharts/>
+
+      </section>
+
+      <section>
+        <span className="research-label">
+          Intended application · Beyond the benchmark
+        </span>
+        <h2>Guidance that extends beyond a single task.</h2>
+        <p>
+          <strong>Task prompts guide individual implementations.</strong>{" "}
+          AGENTS.md gives compatible coding agents shared standards across
+          repository components and repeated sessions.
+        </p>
+        <figure className="repository">
+          <figcaption>
+            <b>AGENTS.md</b>
+            <span>Shared repository development standards</span>
+          </figcaption>
+          <ul>
+            {[
+              ["Data loading and preprocessing", "P04 · Validate inputs"],
+              ["Numerical simulation", "P05 · Check the method"],
+              ["Statistical analysis", "P04 · Check known examples"],
+              ["Visualization", "Document units and scales"],
+            ].map(([title, detail]) => (
+              <li key={title}>
+                <b>{title}</b>
+                <span>{detail}</span>
+              </li>
+            ))}
+          </ul>
+          <p>Shared testing, documentation and reproducibility practices</p>
+        </figure>
+        <p>
+          Researchers manage branches, coordinate agents and review compliance.
+          How shared instructions support larger, iterative projects remains a
+          question for future evaluation.
+        </p>
+        <div className="actions">
+          <InlineLink href={agentFile}>
+            Read the researcher AGENTS.md
+          </InlineLink>
+          <InlineLink to="/toolkit">Explore the toolkit</InlineLink>
+        </div>
+      </section>
+
+      <section>
+        <h2>What Labquill adds</h2>
+        <p>
+          Each Labquill layer adds development guidance, from task-specific
+          checks to shared project standards.
+        </p>
+        <GuidanceMatrix />
+        <h3 className="subhead">Read the instructions behind the comparison</h3>
+        <p>
+          These excerpts appear in the frozen prompts. The experiment’s
+          one-response rules took precedence over directions to ask questions or
+          run checks.
+        </p>
+        <PromptPreviews />
+        <InlineLink href={treatments}>
+          Browse all nine public treatments
+        </InlineLink>
+      </section>
+
       <section>
         <h2>Results and limitations</h2>
         <ResultsTable />
+        <aside className="diagnostic-note">
+          <p>
+            <strong>Formatting sensitivity.</strong> Removing two trailing backticks from a separate diagnostic copy changed one baseline score from {fraction(diagnostic.original_cases)} to {fraction(diagnostic.diagnostic_cases)}. Their origin is uncertain. The original scores stand.
+          </p>
+          <InlineLink href={files + "results/diagnostic.json"}>
+            Diagnostic record
+          </InlineLink>
+        </aside>
         <p>
           Perfect implementations passed every assigned case. Robustness pools
           edge and invalid-input cases. Only the formatting-adjusted row uses
           the diagnostic copy.
         </p>
+        <SupplementTable/>
         <div className="limits-grid">
           {[
             [
@@ -356,15 +354,18 @@ export function Evaluation() {
             ],
             [
               "Artifact integrity",
-              "Manual clipboard extraction could introduce errors. The origin of the backticks is uncertain, and the diagnostic correction was chosen after scoring.",
+              "Researchers collected code manually. The diagnostic correction was made after scoring.",
             ],
             [
-              "What was measured",
-              "Guided prompts explicitly requested tests. The study recorded their presence without executing them or independently assessing quality, coverage or effectiveness.",
+              "Engineering assessment",
+              "Post-hoc metrics describe observable practices. Docstrings and helper functions alone cannot establish documentation quality or maintainability.",
+            ],
+            ["Evidence scope","Collected files cover every submission. Incomplete response text supports positive findings but leaves other instructions indeterminate."],
+            ["Test verification","Test effectiveness remains unestablished. Each disagreement needs review against the public task contract before assigning fault to a test or its reference."
             ],
             [
               "Beyond the benchmark",
-              "Generation times and token counts were unavailable. Productivity, iterative or multi-agent collaboration, persistent repository guidance and repository-wide maintainability remain unmeasured.",
+              "Generation times and token counts were unavailable. Usability, cross-environment reproducibility, productivity, iterative or multi-agent collaboration, persistent repository guidance and repository-wide maintainability remain unmeasured.",
             ],
           ].map(([title, detail]) => (
             <div key={title}>
@@ -373,14 +374,18 @@ export function Evaluation() {
             </div>
           ))}
         </div>
+        <h3 className="subhead">Explore the complete research</h3>
+        <p>The public repository includes the assessment criteria, detailed results, alternative evidence scopes and research methods.</p>
         <div className="actions">
-          <InlineLink href={files + "SUMMARY.md"}>Results summary</InlineLink>
-          <InlineLink href={files + "results/public-results.json"}>
-            Public results JSON
-          </InlineLink>
-          <InlineLink href={repo}>GitHub repository</InlineLink>
+          <InlineLink href={files + "REPORT.md"}>Original research report</InlineLink>
+          <InlineLink href={supplement + "REPORT.md"}>Supplementary research report</InlineLink>
+          <InlineLink href={supplement + "results.json"}>Detailed supplementary results</InlineLink>
+          <InlineLink href={supplement + "PLAN.md"}>Initial assessment plan</InlineLink>
+          <InlineLink href={supplement + "EXTENSION_PLAN.md"}>Extended assessment plan</InlineLink>
+          <InlineLink href={files + "results/public-results.json"}>Public benchmark data</InlineLink>
         </div>
       </section>
+
       <section className="research-cta">
         <h2>Put stronger research practices into action.</h2>
         <p>

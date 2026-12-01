@@ -1,5 +1,7 @@
 # Prepare and evaluate scientific Python artifacts
 
+The [four-stage research guide](supplementary/README.md) connects the original benchmark and formatting diagnostic to the later reference-suite and documentation assessments. It indexes the public data, denominators and verification commands.
+
 The [v2 results summary](v2/SUMMARY.md) and [research report](v2/REPORT.md) document the completed prompt-only study. See the [v2 study README](v2/README.md) for its exact inputs, qualification procedure, and public data.
 
 The active CLI prepares packets, imports researcher-collected files and runs independent Docker evaluation. It has no model client. Use a trusted operator account, Python 3.11+ with pytest, and a local Docker daemon. Run commands from the checkout. Store the suite, submissions, original packets and results in separate private physical directories outside the checkout. Only give a generator its assigned packet. The packet directory is a preparation convenience and provides no isolation.

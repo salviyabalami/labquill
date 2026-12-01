@@ -185,8 +185,7 @@ export function About() {
           ))}
         </dl>
         <p>
-          The study recorded test inclusion. Test effectiveness remains
-          unmeasured. The original correctness difference disappeared in the
+          Supplementary review found explicit runtime requirements in every expanded-condition submission. All 17 collected suites ran against qualified references and disagreed on at least one check, leaving test effectiveness unresolved. The original correctness difference disappeared in the
           formatting-adjusted sensitivity analysis.
         </p>
         <InlineLink to="/evaluation">
