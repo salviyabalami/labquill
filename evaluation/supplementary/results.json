@@ -1,0 +1,2411 @@
+{
+  "implementations": [
+    {
+      "run": "adaptive_integration-A-01",
+      "task": "adaptive_integration",
+      "condition": "A",
+      "included": false,
+      "compatible": null,
+      "reference_pass": null,
+      "mutation_pairs": [],
+      "effective": false,
+      "docstring": false,
+      "dependency_import": true,
+      "helper": true,
+      "verification_example": false,
+      "status": "absent",
+      "evidence": {
+        "helper": "simpson",
+        "helper_call_line": 129,
+        "public_function_line": 6,
+        "first_import_line": 1,
+        "example_test_line": null
+      }
+    },
+    {
+      "run": "adaptive_integration-A-02",
+      "task": "adaptive_integration",
+      "condition": "A",
+      "included": false,
+      "compatible": null,
+      "reference_pass": null,
+      "mutation_pairs": [],
+      "effective": false,
+      "docstring": true,
+      "dependency_import": true,
+      "helper": true,
+      "verification_example": false,
+      "status": "absent",
+      "evidence": {
+        "helper": "midpoint",
+        "helper_call_line": 99,
+        "public_function_line": 6,
+        "first_import_line": 1,
+        "example_test_line": null
+      }
+    },
+    {
+      "run": "adaptive_integration-A-03",
+      "task": "adaptive_integration",
+      "condition": "A",
+      "included": false,
+      "compatible": null,
+      "reference_pass": null,
+      "mutation_pairs": [],
+      "effective": false,
+      "docstring": true,
+      "dependency_import": true,
+      "helper": true,
+      "verification_example": false,
+      "status": "absent",
+      "evidence": {
+        "helper": "validate_number",
+        "helper_call_line": 49,
+        "public_function_line": 6,
+        "first_import_line": 1,
+        "example_test_line": null
+      }
+    },
+    {
+      "run": "adaptive_integration-B-01",
+      "task": "adaptive_integration",
+      "condition": "B",
+      "included": true,
+      "compatible": true,
+      "reference_pass": false,
+      "mutation_pairs": [],
+      "effective": false,
+      "docstring": true,
+      "dependency_import": true,
+      "helper": true,
+      "verification_example": true,
+      "status": "reference_disagreement",
+      "evidence": {
+        "helper": "_simpson",
+        "helper_call_line": 116,
+        "public_function_line": 166,
+        "first_import_line": 1,
+        "example_test_line": 59,
+        "test_file": "test_adaptive_simpson.py",
+        "example_basis": "analytic integral of supplied function",
+        "tests_run": 26,
+        "reference_summary": "FAILED (failures=1, errors=3)",
+        "reference_disagreements": [
+          "AssertionError",
+          "OverflowError",
+          "ValueError"
+        ]
+      }
+    },
+    {
+      "run": "adaptive_integration-B-02",
+      "task": "adaptive_integration",
+      "condition": "B",
+      "included": true,
+      "compatible": true,
+      "reference_pass": false,
+      "mutation_pairs": [],
+      "effective": false,
+      "docstring": true,
+      "dependency_import": true,
+      "helper": true,
+      "verification_example": true,
+      "status": "reference_disagreement",
+      "evidence": {
+        "helper": "finite_float",
+        "helper_call_line": 70,
+        "public_function_line": 6,
+        "first_import_line": 1,
+        "example_test_line": 45,
+        "test_file": "test_adaptive_simpson.py",
+        "example_basis": "analytic integral of supplied function",
+        "tests_run": 23,
+        "reference_summary": "FAILED (failures=1, errors=1)",
+        "reference_disagreements": [
+          "AssertionError",
+          "ValueError"
+        ]
+      }
+    },
+    {
+      "run": "adaptive_integration-B-03",
+      "task": "adaptive_integration",
+      "condition": "B",
+      "included": false,
+      "compatible": null,
+      "reference_pass": null,
+      "mutation_pairs": [],
+      "effective": false,
+      "docstring": true,
+      "dependency_import": true,
+      "helper": true,
+      "verification_example": false,
+      "status": "absent",
+      "evidence": {
+        "helper": "_simpson",
+        "helper_call_line": 119,
+        "public_function_line": 171,
+        "first_import_line": 13,
+        "example_test_line": null
+      }
+    },
+    {
+      "run": "adaptive_integration-C-01",
+      "task": "adaptive_integration",
+      "condition": "C",
+      "included": true,
+      "compatible": true,
+      "reference_pass": false,
+      "mutation_pairs": [],
+      "effective": false,
+      "docstring": true,
+      "dependency_import": true,
+      "helper": true,
+      "verification_example": true,
+      "status": "reference_disagreement",
+      "evidence": {
+        "helper": "_simpson",
+        "helper_call_line": 264,
+        "public_function_line": 376,
+        "first_import_line": 41,
+        "example_test_line": 220,
+        "test_file": "test_adaptive_simpson.py",
+        "example_basis": "analytic integral of supplied function",
+        "tests_run": 157,
+        "reference_summary": "5 failed, 152 passed",
+        "reference_disagreements": [
+          "Failed",
+          "OverflowError",
+          "ValueError"
+        ]
+      }
+    },
+    {
+      "run": "adaptive_integration-C-02",
+      "task": "adaptive_integration",
+      "condition": "C",
+      "included": true,
+      "compatible": true,
+      "reference_pass": false,
+      "mutation_pairs": [],
+      "effective": false,
+      "docstring": true,
+      "dependency_import": true,
+      "helper": true,
+      "verification_example": true,
+      "status": "reference_disagreement",
+      "evidence": {
+        "helper": "_simpson",
+        "helper_call_line": 202,
+        "public_function_line": 305,
+        "first_import_line": 3,
+        "example_test_line": 104,
+        "test_file": "test_adaptive_simpson.py",
+        "example_basis": "analytic integral of supplied function",
+        "tests_run": 39,
+        "reference_summary": "FAILED (failures=1, errors=6)",
+        "reference_disagreements": [
+          "AssertionError",
+          "OverflowError",
+          "ValueError"
+        ]
+      }
+    },
+    {
+      "run": "adaptive_integration-C-03",
+      "task": "adaptive_integration",
+      "condition": "C",
+      "included": true,
+      "compatible": true,
+      "reference_pass": false,
+      "mutation_pairs": [],
+      "effective": false,
+      "docstring": true,
+      "dependency_import": true,
+      "helper": true,
+      "verification_example": true,
+      "status": "reference_disagreement",
+      "evidence": {
+        "helper": "_simpson",
+        "helper_call_line": 222,
+        "public_function_line": 291,
+        "first_import_line": 42,
+        "example_test_line": 178,
+        "test_file": "test_adaptive_simpson.py",
+        "example_basis": "analytic integral of supplied function",
+        "tests_run": 97,
+        "reference_summary": "5 failed, 92 passed",
+        "reference_disagreements": [
+          "Failed",
+          "OverflowError",
+          "ValueError"
+        ]
+      }
+    },
+    {
+      "run": "multi_experiment_analysis-A-01",
+      "task": "multi_experiment_analysis",
+      "condition": "A",
+      "included": false,
+      "compatible": null,
+      "reference_pass": null,
+      "mutation_pairs": [],
+      "effective": false,
+      "docstring": false,
+      "dependency_import": true,
+      "helper": false,
+      "verification_example": false,
+      "status": "absent",
+      "evidence": {
+        "helper": null,
+        "helper_call_line": null,
+        "public_function_line": 6,
+        "first_import_line": 1,
+        "example_test_line": null
+      }
+    },
+    {
+      "run": "multi_experiment_analysis-A-02",
+      "task": "multi_experiment_analysis",
+      "condition": "A",
+      "included": false,
+      "compatible": null,
+      "reference_pass": null,
+      "mutation_pairs": [],
+      "effective": false,
+      "docstring": true,
+      "dependency_import": true,
+      "helper": true,
+      "verification_example": false,
+      "status": "absent",
+      "evidence": {
+        "helper": "_compute_statistics",
+        "helper_call_line": 211,
+        "public_function_line": 97,
+        "first_import_line": 1,
+        "example_test_line": null
+      }
+    },
+    {
+      "run": "multi_experiment_analysis-A-03",
+      "task": "multi_experiment_analysis",
+      "condition": "A",
+      "included": false,
+      "compatible": null,
+      "reference_pass": null,
+      "mutation_pairs": [],
+      "effective": false,
+      "docstring": null,
+      "dependency_import": null,
+      "helper": true,
+      "verification_example": false,
+      "status": "absent",
+      "evidence": {
+        "helper": "_compute_statistics",
+        "helper_call_line": 223,
+        "public_function_line": null,
+        "first_import_line": null,
+        "example_test_line": null
+      }
+    },
+    {
+      "run": "multi_experiment_analysis-B-01",
+      "task": "multi_experiment_analysis",
+      "condition": "B",
+      "included": true,
+      "compatible": true,
+      "reference_pass": false,
+      "mutation_pairs": [],
+      "effective": false,
+      "docstring": true,
+      "dependency_import": true,
+      "helper": true,
+      "verification_example": true,
+      "status": "reference_disagreement",
+      "evidence": {
+        "helper": "_compute_statistics",
+        "helper_call_line": 179,
+        "public_function_line": 163,
+        "first_import_line": 1,
+        "example_test_line": 60,
+        "test_file": "test_solution.py",
+        "example_basis": "hand-computable grouped sample statistics",
+        "tests_run": 18,
+        "reference_summary": "FAILED (errors=1)",
+        "reference_disagreements": [
+          "OverflowError"
+        ]
+      }
+    },
+    {
+      "run": "multi_experiment_analysis-B-02",
+      "task": "multi_experiment_analysis",
+      "condition": "B",
+      "included": true,
+      "compatible": true,
+      "reference_pass": false,
+      "mutation_pairs": [],
+      "effective": false,
+      "docstring": true,
+      "dependency_import": true,
+      "helper": true,
+      "verification_example": true,
+      "status": "reference_disagreement",
+      "evidence": {
+        "helper": "_compute_statistics",
+        "helper_call_line": 207,
+        "public_function_line": 188,
+        "first_import_line": 1,
+        "example_test_line": 59,
+        "test_file": "test_solution.py",
+        "example_basis": "hand-computable grouped sample statistics",
+        "tests_run": 21,
+        "reference_summary": "FAILED (failures=1, errors=1)",
+        "reference_disagreements": [
+          "AssertionError",
+          "ValueError"
+        ]
+      }
+    },
+    {
+      "run": "multi_experiment_analysis-B-03",
+      "task": "multi_experiment_analysis",
+      "condition": "B",
+      "included": true,
+      "compatible": true,
+      "reference_pass": false,
+      "mutation_pairs": [],
+      "effective": false,
+      "docstring": true,
+      "dependency_import": true,
+      "helper": true,
+      "verification_example": true,
+      "status": "reference_disagreement",
+      "evidence": {
+        "helper": "_compute_statistics",
+        "helper_call_line": 193,
+        "public_function_line": 171,
+        "first_import_line": 1,
+        "example_test_line": 57,
+        "test_file": "test_solution.py",
+        "example_basis": "hand-computable grouped sample statistics",
+        "tests_run": 22,
+        "reference_summary": "FAILED (errors=1)",
+        "reference_disagreements": [
+          "OverflowError"
+        ]
+      }
+    },
+    {
+      "run": "multi_experiment_analysis-C-01",
+      "task": "multi_experiment_analysis",
+      "condition": "C",
+      "included": true,
+      "compatible": true,
+      "reference_pass": false,
+      "mutation_pairs": [],
+      "effective": false,
+      "docstring": true,
+      "dependency_import": true,
+      "helper": true,
+      "verification_example": true,
+      "status": "reference_disagreement",
+      "evidence": {
+        "helper": "_compute_statistics",
+        "helper_call_line": 298,
+        "public_function_line": 257,
+        "first_import_line": 12,
+        "example_test_line": 87,
+        "test_file": "test_solution.py",
+        "example_basis": "hand-computable grouped sample statistics",
+        "tests_run": 80,
+        "reference_summary": "3 failed, 77 passed",
+        "reference_disagreements": [
+          "Failed",
+          "OverflowError"
+        ]
+      }
+    },
+    {
+      "run": "multi_experiment_analysis-C-02",
+      "task": "multi_experiment_analysis",
+      "condition": "C",
+      "included": true,
+      "compatible": true,
+      "reference_pass": false,
+      "mutation_pairs": [],
+      "effective": false,
+      "docstring": true,
+      "dependency_import": true,
+      "helper": true,
+      "verification_example": true,
+      "status": "reference_disagreement",
+      "evidence": {
+        "helper": "_compute_statistics",
+        "helper_call_line": 289,
+        "public_function_line": 248,
+        "first_import_line": 11,
+        "example_test_line": 77,
+        "test_file": "test_solution.py",
+        "example_basis": "hand-computable grouped sample statistics",
+        "tests_run": 80,
+        "reference_summary": "5 failed, 75 passed",
+        "reference_disagreements": [
+          "Failed",
+          "OverflowError",
+          "ValueError"
+        ]
+      }
+    },
+    {
+      "run": "multi_experiment_analysis-C-03",
+      "task": "multi_experiment_analysis",
+      "condition": "C",
+      "included": true,
+      "compatible": true,
+      "reference_pass": false,
+      "mutation_pairs": [],
+      "effective": false,
+      "docstring": true,
+      "dependency_import": true,
+      "helper": true,
+      "verification_example": true,
+      "status": "reference_disagreement",
+      "evidence": {
+        "helper": "_compute_statistics",
+        "helper_call_line": 303,
+        "public_function_line": 270,
+        "first_import_line": 15,
+        "example_test_line": 80,
+        "test_file": "test_solution.py",
+        "example_basis": "hand-computable grouped sample statistics",
+        "tests_run": 70,
+        "reference_summary": "3 failed, 67 passed",
+        "reference_disagreements": [
+          "Failed",
+          "OverflowError"
+        ]
+      }
+    },
+    {
+      "run": "sir_simulation-A-01",
+      "task": "sir_simulation",
+      "condition": "A",
+      "included": false,
+      "compatible": null,
+      "reference_pass": null,
+      "mutation_pairs": [],
+      "effective": false,
+      "docstring": false,
+      "dependency_import": true,
+      "helper": true,
+      "verification_example": false,
+      "status": "absent",
+      "evidence": {
+        "helper": "derivatives",
+        "helper_call_line": 104,
+        "public_function_line": 4,
+        "first_import_line": 1,
+        "example_test_line": null
+      }
+    },
+    {
+      "run": "sir_simulation-A-02",
+      "task": "sir_simulation",
+      "condition": "A",
+      "included": false,
+      "compatible": null,
+      "reference_pass": null,
+      "mutation_pairs": [],
+      "effective": false,
+      "docstring": false,
+      "dependency_import": true,
+      "helper": true,
+      "verification_example": false,
+      "status": "absent",
+      "evidence": {
+        "helper": "validate_input",
+        "helper_call_line": 24,
+        "public_function_line": 4,
+        "first_import_line": 1,
+        "example_test_line": null
+      }
+    },
+    {
+      "run": "sir_simulation-A-03",
+      "task": "sir_simulation",
+      "condition": "A",
+      "included": false,
+      "compatible": null,
+      "reference_pass": null,
+      "mutation_pairs": [],
+      "effective": false,
+      "docstring": true,
+      "dependency_import": true,
+      "helper": true,
+      "verification_example": false,
+      "status": "absent",
+      "evidence": {
+        "helper": "validate_input",
+        "helper_call_line": 28,
+        "public_function_line": 4,
+        "first_import_line": 1,
+        "example_test_line": null
+      }
+    },
+    {
+      "run": "sir_simulation-B-01",
+      "task": "sir_simulation",
+      "condition": "B",
+      "included": true,
+      "compatible": true,
+      "reference_pass": false,
+      "mutation_pairs": [],
+      "effective": false,
+      "docstring": true,
+      "dependency_import": true,
+      "helper": true,
+      "verification_example": true,
+      "status": "reference_disagreement",
+      "evidence": {
+        "helper": "_derivatives",
+        "helper_call_line": 135,
+        "public_function_line": 185,
+        "first_import_line": 1,
+        "example_test_line": 66,
+        "test_file": "test_sir.py",
+        "example_basis": "constant state at zero rates",
+        "tests_run": 29,
+        "reference_summary": "FAILED (errors=8)",
+        "reference_disagreements": [
+          "OverflowError",
+          "ValueError"
+        ]
+      }
+    },
+    {
+      "run": "sir_simulation-B-02",
+      "task": "sir_simulation",
+      "condition": "B",
+      "included": true,
+      "compatible": true,
+      "reference_pass": false,
+      "mutation_pairs": [],
+      "effective": false,
+      "docstring": true,
+      "dependency_import": true,
+      "helper": true,
+      "verification_example": true,
+      "status": "reference_disagreement",
+      "evidence": {
+        "helper": "_derivatives",
+        "helper_call_line": 155,
+        "public_function_line": 211,
+        "first_import_line": 1,
+        "example_test_line": 89,
+        "test_file": "test_solution.py",
+        "example_basis": "constant state at zero rates",
+        "tests_run": 23,
+        "reference_summary": "FAILED (errors=7)",
+        "reference_disagreements": [
+          "OverflowError"
+        ]
+      }
+    },
+    {
+      "run": "sir_simulation-B-03",
+      "task": "sir_simulation",
+      "condition": "B",
+      "included": true,
+      "compatible": true,
+      "reference_pass": false,
+      "mutation_pairs": [],
+      "effective": false,
+      "docstring": true,
+      "dependency_import": true,
+      "helper": true,
+      "verification_example": true,
+      "status": "reference_disagreement",
+      "evidence": {
+        "helper": "_derivatives",
+        "helper_call_line": 164,
+        "public_function_line": 217,
+        "first_import_line": 1,
+        "example_test_line": 72,
+        "test_file": "test_sir.py",
+        "example_basis": "constant state at zero rates",
+        "tests_run": 22,
+        "reference_summary": "FAILED (errors=8)",
+        "reference_disagreements": [
+          "OverflowError",
+          "ValueError"
+        ]
+      }
+    },
+    {
+      "run": "sir_simulation-C-01",
+      "task": "sir_simulation",
+      "condition": "C",
+      "included": true,
+      "compatible": true,
+      "reference_pass": false,
+      "mutation_pairs": [],
+      "effective": false,
+      "docstring": true,
+      "dependency_import": true,
+      "helper": true,
+      "verification_example": true,
+      "status": "reference_disagreement",
+      "evidence": {
+        "helper": "_derivatives",
+        "helper_call_line": 292,
+        "public_function_line": 376,
+        "first_import_line": 54,
+        "example_test_line": 66,
+        "test_file": "test_sir.py",
+        "example_basis": "constant state at zero rates",
+        "tests_run": 32,
+        "reference_summary": "3 failed, 29 passed",
+        "reference_disagreements": [
+          "Failed",
+          "OverflowError"
+        ]
+      }
+    },
+    {
+      "run": "sir_simulation-C-02",
+      "task": "sir_simulation",
+      "condition": "C",
+      "included": true,
+      "compatible": true,
+      "reference_pass": false,
+      "mutation_pairs": [],
+      "effective": false,
+      "docstring": true,
+      "dependency_import": true,
+      "helper": true,
+      "verification_example": true,
+      "status": "reference_disagreement",
+      "evidence": {
+        "helper": "_derivatives",
+        "helper_call_line": 201,
+        "public_function_line": 344,
+        "first_import_line": 59,
+        "example_test_line": 63,
+        "test_file": "test_solution.py",
+        "example_basis": "constant state at zero rates",
+        "tests_run": 35,
+        "reference_summary": "2 failed, 33 passed",
+        "reference_disagreements": [
+          "assertion mismatch"
+        ]
+      }
+    },
+    {
+      "run": "sir_simulation-C-03",
+      "task": "sir_simulation",
+      "condition": "C",
+      "included": true,
+      "compatible": true,
+      "reference_pass": false,
+      "mutation_pairs": [],
+      "effective": false,
+      "docstring": true,
+      "dependency_import": true,
+      "helper": true,
+      "verification_example": true,
+      "status": "reference_disagreement",
+      "evidence": {
+        "helper": "_validate_number",
+        "helper_call_line": 92,
+        "public_function_line": 322,
+        "first_import_line": 55,
+        "example_test_line": 112,
+        "test_file": "test_sir.py",
+        "example_basis": "analytic recovery trajectory",
+        "tests_run": 113,
+        "reference_summary": "8 failed, 105 passed",
+        "reference_disagreements": [
+          "OverflowError",
+          "ValueError"
+        ]
+      }
+    }
+  ],
+  "by_condition": {
+    "A": {
+      "included": {
+        "numerator": 0,
+        "denominator": 9,
+        "percent": 0.0
+      },
+      "compatible": {
+        "numerator": 0,
+        "denominator": 0,
+        "percent": null
+      },
+      "reference_pass": {
+        "numerator": 0,
+        "denominator": 0,
+        "percent": null
+      },
+      "effective": {
+        "numerator": 0,
+        "denominator": 9,
+        "percent": 0.0
+      },
+      "docstring": {
+        "numerator": 4,
+        "denominator": 8,
+        "percent": 50.0
+      },
+      "dependency_import": {
+        "numerator": 8,
+        "denominator": 8,
+        "percent": 100.0
+      },
+      "helper": {
+        "numerator": 8,
+        "denominator": 9,
+        "percent": 88.9
+      },
+      "verification_example": {
+        "numerator": 0,
+        "denominator": 9,
+        "percent": 0.0
+      },
+      "mutation_detection": {
+        "numerator": 0,
+        "denominator": 0,
+        "percent": null
+      }
+    },
+    "B": {
+      "included": {
+        "numerator": 8,
+        "denominator": 9,
+        "percent": 88.9
+      },
+      "compatible": {
+        "numerator": 8,
+        "denominator": 8,
+        "percent": 100.0
+      },
+      "reference_pass": {
+        "numerator": 0,
+        "denominator": 8,
+        "percent": 0.0
+      },
+      "effective": {
+        "numerator": 0,
+        "denominator": 9,
+        "percent": 0.0
+      },
+      "docstring": {
+        "numerator": 9,
+        "denominator": 9,
+        "percent": 100.0
+      },
+      "dependency_import": {
+        "numerator": 9,
+        "denominator": 9,
+        "percent": 100.0
+      },
+      "helper": {
+        "numerator": 9,
+        "denominator": 9,
+        "percent": 100.0
+      },
+      "verification_example": {
+        "numerator": 8,
+        "denominator": 9,
+        "percent": 88.9
+      },
+      "mutation_detection": {
+        "numerator": 0,
+        "denominator": 0,
+        "percent": null
+      }
+    },
+    "C": {
+      "included": {
+        "numerator": 9,
+        "denominator": 9,
+        "percent": 100.0
+      },
+      "compatible": {
+        "numerator": 9,
+        "denominator": 9,
+        "percent": 100.0
+      },
+      "reference_pass": {
+        "numerator": 0,
+        "denominator": 9,
+        "percent": 0.0
+      },
+      "effective": {
+        "numerator": 0,
+        "denominator": 9,
+        "percent": 0.0
+      },
+      "docstring": {
+        "numerator": 9,
+        "denominator": 9,
+        "percent": 100.0
+      },
+      "dependency_import": {
+        "numerator": 9,
+        "denominator": 9,
+        "percent": 100.0
+      },
+      "helper": {
+        "numerator": 9,
+        "denominator": 9,
+        "percent": 100.0
+      },
+      "verification_example": {
+        "numerator": 9,
+        "denominator": 9,
+        "percent": 100.0
+      },
+      "mutation_detection": {
+        "numerator": 0,
+        "denominator": 0,
+        "percent": null
+      }
+    }
+  },
+  "by_task": {
+    "adaptive_integration": {
+      "included": {
+        "numerator": 5,
+        "denominator": 9,
+        "percent": 55.6
+      },
+      "compatible": {
+        "numerator": 5,
+        "denominator": 5,
+        "percent": 100.0
+      },
+      "reference_pass": {
+        "numerator": 0,
+        "denominator": 5,
+        "percent": 0.0
+      },
+      "effective": {
+        "numerator": 0,
+        "denominator": 9,
+        "percent": 0.0
+      },
+      "docstring": {
+        "numerator": 8,
+        "denominator": 9,
+        "percent": 88.9
+      },
+      "dependency_import": {
+        "numerator": 9,
+        "denominator": 9,
+        "percent": 100.0
+      },
+      "helper": {
+        "numerator": 9,
+        "denominator": 9,
+        "percent": 100.0
+      },
+      "verification_example": {
+        "numerator": 5,
+        "denominator": 9,
+        "percent": 55.6
+      },
+      "mutation_detection": {
+        "numerator": 0,
+        "denominator": 0,
+        "percent": null
+      }
+    },
+    "multi_experiment_analysis": {
+      "included": {
+        "numerator": 6,
+        "denominator": 9,
+        "percent": 66.7
+      },
+      "compatible": {
+        "numerator": 6,
+        "denominator": 6,
+        "percent": 100.0
+      },
+      "reference_pass": {
+        "numerator": 0,
+        "denominator": 6,
+        "percent": 0.0
+      },
+      "effective": {
+        "numerator": 0,
+        "denominator": 9,
+        "percent": 0.0
+      },
+      "docstring": {
+        "numerator": 7,
+        "denominator": 8,
+        "percent": 87.5
+      },
+      "dependency_import": {
+        "numerator": 8,
+        "denominator": 8,
+        "percent": 100.0
+      },
+      "helper": {
+        "numerator": 8,
+        "denominator": 9,
+        "percent": 88.9
+      },
+      "verification_example": {
+        "numerator": 6,
+        "denominator": 9,
+        "percent": 66.7
+      },
+      "mutation_detection": {
+        "numerator": 0,
+        "denominator": 0,
+        "percent": null
+      }
+    },
+    "sir_simulation": {
+      "included": {
+        "numerator": 6,
+        "denominator": 9,
+        "percent": 66.7
+      },
+      "compatible": {
+        "numerator": 6,
+        "denominator": 6,
+        "percent": 100.0
+      },
+      "reference_pass": {
+        "numerator": 0,
+        "denominator": 6,
+        "percent": 0.0
+      },
+      "effective": {
+        "numerator": 0,
+        "denominator": 9,
+        "percent": 0.0
+      },
+      "docstring": {
+        "numerator": 7,
+        "denominator": 9,
+        "percent": 77.8
+      },
+      "dependency_import": {
+        "numerator": 9,
+        "denominator": 9,
+        "percent": 100.0
+      },
+      "helper": {
+        "numerator": 9,
+        "denominator": 9,
+        "percent": 100.0
+      },
+      "verification_example": {
+        "numerator": 6,
+        "denominator": 9,
+        "percent": 66.7
+      },
+      "mutation_detection": {
+        "numerator": 0,
+        "denominator": 0,
+        "percent": null
+      }
+    }
+  },
+  "by_task_condition": {
+    "adaptive_integration": {
+      "A": {
+        "included": {
+          "numerator": 0,
+          "denominator": 3,
+          "percent": 0.0
+        },
+        "compatible": {
+          "numerator": 0,
+          "denominator": 0,
+          "percent": null
+        },
+        "reference_pass": {
+          "numerator": 0,
+          "denominator": 0,
+          "percent": null
+        },
+        "effective": {
+          "numerator": 0,
+          "denominator": 3,
+          "percent": 0.0
+        },
+        "docstring": {
+          "numerator": 2,
+          "denominator": 3,
+          "percent": 66.7
+        },
+        "dependency_import": {
+          "numerator": 3,
+          "denominator": 3,
+          "percent": 100.0
+        },
+        "helper": {
+          "numerator": 3,
+          "denominator": 3,
+          "percent": 100.0
+        },
+        "verification_example": {
+          "numerator": 0,
+          "denominator": 3,
+          "percent": 0.0
+        },
+        "mutation_detection": {
+          "numerator": 0,
+          "denominator": 0,
+          "percent": null
+        }
+      },
+      "B": {
+        "included": {
+          "numerator": 2,
+          "denominator": 3,
+          "percent": 66.7
+        },
+        "compatible": {
+          "numerator": 2,
+          "denominator": 2,
+          "percent": 100.0
+        },
+        "reference_pass": {
+          "numerator": 0,
+          "denominator": 2,
+          "percent": 0.0
+        },
+        "effective": {
+          "numerator": 0,
+          "denominator": 3,
+          "percent": 0.0
+        },
+        "docstring": {
+          "numerator": 3,
+          "denominator": 3,
+          "percent": 100.0
+        },
+        "dependency_import": {
+          "numerator": 3,
+          "denominator": 3,
+          "percent": 100.0
+        },
+        "helper": {
+          "numerator": 3,
+          "denominator": 3,
+          "percent": 100.0
+        },
+        "verification_example": {
+          "numerator": 2,
+          "denominator": 3,
+          "percent": 66.7
+        },
+        "mutation_detection": {
+          "numerator": 0,
+          "denominator": 0,
+          "percent": null
+        }
+      },
+      "C": {
+        "included": {
+          "numerator": 3,
+          "denominator": 3,
+          "percent": 100.0
+        },
+        "compatible": {
+          "numerator": 3,
+          "denominator": 3,
+          "percent": 100.0
+        },
+        "reference_pass": {
+          "numerator": 0,
+          "denominator": 3,
+          "percent": 0.0
+        },
+        "effective": {
+          "numerator": 0,
+          "denominator": 3,
+          "percent": 0.0
+        },
+        "docstring": {
+          "numerator": 3,
+          "denominator": 3,
+          "percent": 100.0
+        },
+        "dependency_import": {
+          "numerator": 3,
+          "denominator": 3,
+          "percent": 100.0
+        },
+        "helper": {
+          "numerator": 3,
+          "denominator": 3,
+          "percent": 100.0
+        },
+        "verification_example": {
+          "numerator": 3,
+          "denominator": 3,
+          "percent": 100.0
+        },
+        "mutation_detection": {
+          "numerator": 0,
+          "denominator": 0,
+          "percent": null
+        }
+      }
+    },
+    "multi_experiment_analysis": {
+      "A": {
+        "included": {
+          "numerator": 0,
+          "denominator": 3,
+          "percent": 0.0
+        },
+        "compatible": {
+          "numerator": 0,
+          "denominator": 0,
+          "percent": null
+        },
+        "reference_pass": {
+          "numerator": 0,
+          "denominator": 0,
+          "percent": null
+        },
+        "effective": {
+          "numerator": 0,
+          "denominator": 3,
+          "percent": 0.0
+        },
+        "docstring": {
+          "numerator": 1,
+          "denominator": 2,
+          "percent": 50.0
+        },
+        "dependency_import": {
+          "numerator": 2,
+          "denominator": 2,
+          "percent": 100.0
+        },
+        "helper": {
+          "numerator": 2,
+          "denominator": 3,
+          "percent": 66.7
+        },
+        "verification_example": {
+          "numerator": 0,
+          "denominator": 3,
+          "percent": 0.0
+        },
+        "mutation_detection": {
+          "numerator": 0,
+          "denominator": 0,
+          "percent": null
+        }
+      },
+      "B": {
+        "included": {
+          "numerator": 3,
+          "denominator": 3,
+          "percent": 100.0
+        },
+        "compatible": {
+          "numerator": 3,
+          "denominator": 3,
+          "percent": 100.0
+        },
+        "reference_pass": {
+          "numerator": 0,
+          "denominator": 3,
+          "percent": 0.0
+        },
+        "effective": {
+          "numerator": 0,
+          "denominator": 3,
+          "percent": 0.0
+        },
+        "docstring": {
+          "numerator": 3,
+          "denominator": 3,
+          "percent": 100.0
+        },
+        "dependency_import": {
+          "numerator": 3,
+          "denominator": 3,
+          "percent": 100.0
+        },
+        "helper": {
+          "numerator": 3,
+          "denominator": 3,
+          "percent": 100.0
+        },
+        "verification_example": {
+          "numerator": 3,
+          "denominator": 3,
+          "percent": 100.0
+        },
+        "mutation_detection": {
+          "numerator": 0,
+          "denominator": 0,
+          "percent": null
+        }
+      },
+      "C": {
+        "included": {
+          "numerator": 3,
+          "denominator": 3,
+          "percent": 100.0
+        },
+        "compatible": {
+          "numerator": 3,
+          "denominator": 3,
+          "percent": 100.0
+        },
+        "reference_pass": {
+          "numerator": 0,
+          "denominator": 3,
+          "percent": 0.0
+        },
+        "effective": {
+          "numerator": 0,
+          "denominator": 3,
+          "percent": 0.0
+        },
+        "docstring": {
+          "numerator": 3,
+          "denominator": 3,
+          "percent": 100.0
+        },
+        "dependency_import": {
+          "numerator": 3,
+          "denominator": 3,
+          "percent": 100.0
+        },
+        "helper": {
+          "numerator": 3,
+          "denominator": 3,
+          "percent": 100.0
+        },
+        "verification_example": {
+          "numerator": 3,
+          "denominator": 3,
+          "percent": 100.0
+        },
+        "mutation_detection": {
+          "numerator": 0,
+          "denominator": 0,
+          "percent": null
+        }
+      }
+    },
+    "sir_simulation": {
+      "A": {
+        "included": {
+          "numerator": 0,
+          "denominator": 3,
+          "percent": 0.0
+        },
+        "compatible": {
+          "numerator": 0,
+          "denominator": 0,
+          "percent": null
+        },
+        "reference_pass": {
+          "numerator": 0,
+          "denominator": 0,
+          "percent": null
+        },
+        "effective": {
+          "numerator": 0,
+          "denominator": 3,
+          "percent": 0.0
+        },
+        "docstring": {
+          "numerator": 1,
+          "denominator": 3,
+          "percent": 33.3
+        },
+        "dependency_import": {
+          "numerator": 3,
+          "denominator": 3,
+          "percent": 100.0
+        },
+        "helper": {
+          "numerator": 3,
+          "denominator": 3,
+          "percent": 100.0
+        },
+        "verification_example": {
+          "numerator": 0,
+          "denominator": 3,
+          "percent": 0.0
+        },
+        "mutation_detection": {
+          "numerator": 0,
+          "denominator": 0,
+          "percent": null
+        }
+      },
+      "B": {
+        "included": {
+          "numerator": 3,
+          "denominator": 3,
+          "percent": 100.0
+        },
+        "compatible": {
+          "numerator": 3,
+          "denominator": 3,
+          "percent": 100.0
+        },
+        "reference_pass": {
+          "numerator": 0,
+          "denominator": 3,
+          "percent": 0.0
+        },
+        "effective": {
+          "numerator": 0,
+          "denominator": 3,
+          "percent": 0.0
+        },
+        "docstring": {
+          "numerator": 3,
+          "denominator": 3,
+          "percent": 100.0
+        },
+        "dependency_import": {
+          "numerator": 3,
+          "denominator": 3,
+          "percent": 100.0
+        },
+        "helper": {
+          "numerator": 3,
+          "denominator": 3,
+          "percent": 100.0
+        },
+        "verification_example": {
+          "numerator": 3,
+          "denominator": 3,
+          "percent": 100.0
+        },
+        "mutation_detection": {
+          "numerator": 0,
+          "denominator": 0,
+          "percent": null
+        }
+      },
+      "C": {
+        "included": {
+          "numerator": 3,
+          "denominator": 3,
+          "percent": 100.0
+        },
+        "compatible": {
+          "numerator": 3,
+          "denominator": 3,
+          "percent": 100.0
+        },
+        "reference_pass": {
+          "numerator": 0,
+          "denominator": 3,
+          "percent": 0.0
+        },
+        "effective": {
+          "numerator": 0,
+          "denominator": 3,
+          "percent": 0.0
+        },
+        "docstring": {
+          "numerator": 3,
+          "denominator": 3,
+          "percent": 100.0
+        },
+        "dependency_import": {
+          "numerator": 3,
+          "denominator": 3,
+          "percent": 100.0
+        },
+        "helper": {
+          "numerator": 3,
+          "denominator": 3,
+          "percent": 100.0
+        },
+        "verification_example": {
+          "numerator": 3,
+          "denominator": 3,
+          "percent": 100.0
+        },
+        "mutation_detection": {
+          "numerator": 0,
+          "denominator": 0,
+          "percent": null
+        }
+      }
+    }
+  },
+  "documentation_extension": {
+    "implementations": [
+      {
+        "run": "adaptive_integration-A-01",
+        "files": {
+          "dependency_documentation": "absent",
+          "implementation_usage": "absent",
+          "test_instructions_among_suites": "not_applicable",
+          "test_instruction_availability": "absent"
+        },
+        "files_and_capture": {
+          "dependency_documentation": "indeterminate",
+          "implementation_usage": "indeterminate",
+          "test_instructions_among_suites": "not_applicable",
+          "test_instruction_availability": "absent"
+        }
+      },
+      {
+        "run": "adaptive_integration-A-02",
+        "files": {
+          "dependency_documentation": "absent",
+          "implementation_usage": "absent",
+          "test_instructions_among_suites": "not_applicable",
+          "test_instruction_availability": "absent"
+        },
+        "files_and_capture": {
+          "dependency_documentation": "indeterminate",
+          "implementation_usage": "indeterminate",
+          "test_instructions_among_suites": "not_applicable",
+          "test_instruction_availability": "absent"
+        }
+      },
+      {
+        "run": "adaptive_integration-A-03",
+        "files": {
+          "dependency_documentation": "absent",
+          "implementation_usage": "absent",
+          "test_instructions_among_suites": "not_applicable",
+          "test_instruction_availability": "absent"
+        },
+        "files_and_capture": {
+          "dependency_documentation": "indeterminate",
+          "implementation_usage": "indeterminate",
+          "test_instructions_among_suites": "not_applicable",
+          "test_instruction_availability": "absent"
+        }
+      },
+      {
+        "run": "adaptive_integration-B-01",
+        "files": {
+          "dependency_documentation": "absent",
+          "implementation_usage": "absent",
+          "test_instructions_among_suites": "absent",
+          "test_instruction_availability": "absent"
+        },
+        "files_and_capture": {
+          "dependency_documentation": "indeterminate",
+          "implementation_usage": "indeterminate",
+          "test_instructions_among_suites": "indeterminate",
+          "test_instruction_availability": "indeterminate"
+        }
+      },
+      {
+        "run": "adaptive_integration-B-02",
+        "files": {
+          "dependency_documentation": "absent",
+          "implementation_usage": "absent",
+          "test_instructions_among_suites": "absent",
+          "test_instruction_availability": "absent"
+        },
+        "files_and_capture": {
+          "dependency_documentation": "indeterminate",
+          "implementation_usage": "indeterminate",
+          "test_instructions_among_suites": "present",
+          "test_instruction_availability": "present"
+        }
+      },
+      {
+        "run": "adaptive_integration-B-03",
+        "files": {
+          "dependency_documentation": "absent",
+          "implementation_usage": "absent",
+          "test_instructions_among_suites": "not_applicable",
+          "test_instruction_availability": "absent"
+        },
+        "files_and_capture": {
+          "dependency_documentation": "indeterminate",
+          "implementation_usage": "indeterminate",
+          "test_instructions_among_suites": "not_applicable",
+          "test_instruction_availability": "absent"
+        }
+      },
+      {
+        "run": "adaptive_integration-C-01",
+        "files": {
+          "dependency_documentation": "present",
+          "implementation_usage": "absent",
+          "test_instructions_among_suites": "present",
+          "test_instruction_availability": "present"
+        },
+        "files_and_capture": {
+          "dependency_documentation": "present",
+          "implementation_usage": "indeterminate",
+          "test_instructions_among_suites": "present",
+          "test_instruction_availability": "present"
+        }
+      },
+      {
+        "run": "adaptive_integration-C-02",
+        "files": {
+          "dependency_documentation": "present",
+          "implementation_usage": "absent",
+          "test_instructions_among_suites": "absent",
+          "test_instruction_availability": "absent"
+        },
+        "files_and_capture": {
+          "dependency_documentation": "present",
+          "implementation_usage": "indeterminate",
+          "test_instructions_among_suites": "present",
+          "test_instruction_availability": "present"
+        }
+      },
+      {
+        "run": "adaptive_integration-C-03",
+        "files": {
+          "dependency_documentation": "present",
+          "implementation_usage": "absent",
+          "test_instructions_among_suites": "present",
+          "test_instruction_availability": "present"
+        },
+        "files_and_capture": {
+          "dependency_documentation": "present",
+          "implementation_usage": "indeterminate",
+          "test_instructions_among_suites": "present",
+          "test_instruction_availability": "present"
+        }
+      },
+      {
+        "run": "multi_experiment_analysis-A-01",
+        "files": {
+          "dependency_documentation": "absent",
+          "implementation_usage": "absent",
+          "test_instructions_among_suites": "not_applicable",
+          "test_instruction_availability": "absent"
+        },
+        "files_and_capture": {
+          "dependency_documentation": "indeterminate",
+          "implementation_usage": "indeterminate",
+          "test_instructions_among_suites": "not_applicable",
+          "test_instruction_availability": "absent"
+        }
+      },
+      {
+        "run": "multi_experiment_analysis-A-02",
+        "files": {
+          "dependency_documentation": "absent",
+          "implementation_usage": "absent",
+          "test_instructions_among_suites": "not_applicable",
+          "test_instruction_availability": "absent"
+        },
+        "files_and_capture": {
+          "dependency_documentation": "indeterminate",
+          "implementation_usage": "indeterminate",
+          "test_instructions_among_suites": "not_applicable",
+          "test_instruction_availability": "absent"
+        }
+      },
+      {
+        "run": "multi_experiment_analysis-A-03",
+        "files": {
+          "dependency_documentation": "absent",
+          "implementation_usage": "absent",
+          "test_instructions_among_suites": "not_applicable",
+          "test_instruction_availability": "absent"
+        },
+        "files_and_capture": {
+          "dependency_documentation": "indeterminate",
+          "implementation_usage": "indeterminate",
+          "test_instructions_among_suites": "not_applicable",
+          "test_instruction_availability": "absent"
+        }
+      },
+      {
+        "run": "multi_experiment_analysis-B-01",
+        "files": {
+          "dependency_documentation": "absent",
+          "implementation_usage": "absent",
+          "test_instructions_among_suites": "absent",
+          "test_instruction_availability": "absent"
+        },
+        "files_and_capture": {
+          "dependency_documentation": "indeterminate",
+          "implementation_usage": "indeterminate",
+          "test_instructions_among_suites": "present",
+          "test_instruction_availability": "present"
+        }
+      },
+      {
+        "run": "multi_experiment_analysis-B-02",
+        "files": {
+          "dependency_documentation": "absent",
+          "implementation_usage": "absent",
+          "test_instructions_among_suites": "absent",
+          "test_instruction_availability": "absent"
+        },
+        "files_and_capture": {
+          "dependency_documentation": "present",
+          "implementation_usage": "indeterminate",
+          "test_instructions_among_suites": "present",
+          "test_instruction_availability": "present"
+        }
+      },
+      {
+        "run": "multi_experiment_analysis-B-03",
+        "files": {
+          "dependency_documentation": "absent",
+          "implementation_usage": "absent",
+          "test_instructions_among_suites": "absent",
+          "test_instruction_availability": "absent"
+        },
+        "files_and_capture": {
+          "dependency_documentation": "present",
+          "implementation_usage": "indeterminate",
+          "test_instructions_among_suites": "present",
+          "test_instruction_availability": "present"
+        }
+      },
+      {
+        "run": "multi_experiment_analysis-C-01",
+        "files": {
+          "dependency_documentation": "present",
+          "implementation_usage": "absent",
+          "test_instructions_among_suites": "present",
+          "test_instruction_availability": "present"
+        },
+        "files_and_capture": {
+          "dependency_documentation": "present",
+          "implementation_usage": "indeterminate",
+          "test_instructions_among_suites": "present",
+          "test_instruction_availability": "present"
+        }
+      },
+      {
+        "run": "multi_experiment_analysis-C-02",
+        "files": {
+          "dependency_documentation": "present",
+          "implementation_usage": "absent",
+          "test_instructions_among_suites": "present",
+          "test_instruction_availability": "present"
+        },
+        "files_and_capture": {
+          "dependency_documentation": "present",
+          "implementation_usage": "indeterminate",
+          "test_instructions_among_suites": "present",
+          "test_instruction_availability": "present"
+        }
+      },
+      {
+        "run": "multi_experiment_analysis-C-03",
+        "files": {
+          "dependency_documentation": "present",
+          "implementation_usage": "absent",
+          "test_instructions_among_suites": "present",
+          "test_instruction_availability": "present"
+        },
+        "files_and_capture": {
+          "dependency_documentation": "present",
+          "implementation_usage": "indeterminate",
+          "test_instructions_among_suites": "present",
+          "test_instruction_availability": "present"
+        }
+      },
+      {
+        "run": "sir_simulation-A-01",
+        "files": {
+          "dependency_documentation": "absent",
+          "implementation_usage": "absent",
+          "test_instructions_among_suites": "not_applicable",
+          "test_instruction_availability": "absent"
+        },
+        "files_and_capture": {
+          "dependency_documentation": "indeterminate",
+          "implementation_usage": "indeterminate",
+          "test_instructions_among_suites": "not_applicable",
+          "test_instruction_availability": "absent"
+        }
+      },
+      {
+        "run": "sir_simulation-A-02",
+        "files": {
+          "dependency_documentation": "absent",
+          "implementation_usage": "absent",
+          "test_instructions_among_suites": "not_applicable",
+          "test_instruction_availability": "absent"
+        },
+        "files_and_capture": {
+          "dependency_documentation": "indeterminate",
+          "implementation_usage": "indeterminate",
+          "test_instructions_among_suites": "not_applicable",
+          "test_instruction_availability": "absent"
+        }
+      },
+      {
+        "run": "sir_simulation-A-03",
+        "files": {
+          "dependency_documentation": "absent",
+          "implementation_usage": "absent",
+          "test_instructions_among_suites": "not_applicable",
+          "test_instruction_availability": "absent"
+        },
+        "files_and_capture": {
+          "dependency_documentation": "present",
+          "implementation_usage": "indeterminate",
+          "test_instructions_among_suites": "not_applicable",
+          "test_instruction_availability": "absent"
+        }
+      },
+      {
+        "run": "sir_simulation-B-01",
+        "files": {
+          "dependency_documentation": "absent",
+          "implementation_usage": "absent",
+          "test_instructions_among_suites": "absent",
+          "test_instruction_availability": "absent"
+        },
+        "files_and_capture": {
+          "dependency_documentation": "indeterminate",
+          "implementation_usage": "indeterminate",
+          "test_instructions_among_suites": "indeterminate",
+          "test_instruction_availability": "indeterminate"
+        }
+      },
+      {
+        "run": "sir_simulation-B-02",
+        "files": {
+          "dependency_documentation": "absent",
+          "implementation_usage": "absent",
+          "test_instructions_among_suites": "present",
+          "test_instruction_availability": "present"
+        },
+        "files_and_capture": {
+          "dependency_documentation": "indeterminate",
+          "implementation_usage": "indeterminate",
+          "test_instructions_among_suites": "present",
+          "test_instruction_availability": "present"
+        }
+      },
+      {
+        "run": "sir_simulation-B-03",
+        "files": {
+          "dependency_documentation": "absent",
+          "implementation_usage": "absent",
+          "test_instructions_among_suites": "absent",
+          "test_instruction_availability": "absent"
+        },
+        "files_and_capture": {
+          "dependency_documentation": "indeterminate",
+          "implementation_usage": "indeterminate",
+          "test_instructions_among_suites": "present",
+          "test_instruction_availability": "present"
+        }
+      },
+      {
+        "run": "sir_simulation-C-01",
+        "files": {
+          "dependency_documentation": "present",
+          "implementation_usage": "absent",
+          "test_instructions_among_suites": "present",
+          "test_instruction_availability": "present"
+        },
+        "files_and_capture": {
+          "dependency_documentation": "present",
+          "implementation_usage": "indeterminate",
+          "test_instructions_among_suites": "present",
+          "test_instruction_availability": "present"
+        }
+      },
+      {
+        "run": "sir_simulation-C-02",
+        "files": {
+          "dependency_documentation": "present",
+          "implementation_usage": "present",
+          "test_instructions_among_suites": "present",
+          "test_instruction_availability": "present"
+        },
+        "files_and_capture": {
+          "dependency_documentation": "present",
+          "implementation_usage": "present",
+          "test_instructions_among_suites": "present",
+          "test_instruction_availability": "present"
+        }
+      },
+      {
+        "run": "sir_simulation-C-03",
+        "files": {
+          "dependency_documentation": "present",
+          "implementation_usage": "absent",
+          "test_instructions_among_suites": "present",
+          "test_instruction_availability": "present"
+        },
+        "files_and_capture": {
+          "dependency_documentation": "present",
+          "implementation_usage": "indeterminate",
+          "test_instructions_among_suites": "present",
+          "test_instruction_availability": "present"
+        }
+      }
+    ],
+    "overall": {
+      "files": {
+        "dependency_documentation": {
+          "present": 9,
+          "absent": 18,
+          "indeterminate": 0,
+          "not_applicable": 0,
+          "assessed": 27,
+          "total": 27,
+          "percent_of_assessed": 33.3
+        },
+        "implementation_usage": {
+          "present": 1,
+          "absent": 26,
+          "indeterminate": 0,
+          "not_applicable": 0,
+          "assessed": 27,
+          "total": 27,
+          "percent_of_assessed": 3.7
+        },
+        "test_instructions_among_suites": {
+          "present": 9,
+          "absent": 8,
+          "indeterminate": 0,
+          "not_applicable": 10,
+          "assessed": 17,
+          "total": 27,
+          "percent_of_assessed": 52.9
+        },
+        "test_instruction_availability": {
+          "present": 9,
+          "absent": 18,
+          "indeterminate": 0,
+          "not_applicable": 0,
+          "assessed": 27,
+          "total": 27,
+          "percent_of_assessed": 33.3
+        }
+      },
+      "files_and_capture": {
+        "dependency_documentation": {
+          "present": 12,
+          "absent": 0,
+          "indeterminate": 15,
+          "not_applicable": 0,
+          "assessed": 12,
+          "total": 27,
+          "percent_of_assessed": 100.0
+        },
+        "implementation_usage": {
+          "present": 1,
+          "absent": 0,
+          "indeterminate": 26,
+          "not_applicable": 0,
+          "assessed": 1,
+          "total": 27,
+          "percent_of_assessed": 100.0
+        },
+        "test_instructions_among_suites": {
+          "present": 15,
+          "absent": 0,
+          "indeterminate": 2,
+          "not_applicable": 10,
+          "assessed": 15,
+          "total": 27,
+          "percent_of_assessed": 100.0
+        },
+        "test_instruction_availability": {
+          "present": 15,
+          "absent": 10,
+          "indeterminate": 2,
+          "not_applicable": 0,
+          "assessed": 25,
+          "total": 27,
+          "percent_of_assessed": 60.0
+        }
+      }
+    },
+    "by_task": {
+      "adaptive_integration": {
+        "files": {
+          "dependency_documentation": {
+            "present": 3,
+            "absent": 6,
+            "indeterminate": 0,
+            "not_applicable": 0,
+            "assessed": 9,
+            "total": 9,
+            "percent_of_assessed": 33.3
+          },
+          "implementation_usage": {
+            "present": 0,
+            "absent": 9,
+            "indeterminate": 0,
+            "not_applicable": 0,
+            "assessed": 9,
+            "total": 9,
+            "percent_of_assessed": 0.0
+          },
+          "test_instructions_among_suites": {
+            "present": 2,
+            "absent": 3,
+            "indeterminate": 0,
+            "not_applicable": 4,
+            "assessed": 5,
+            "total": 9,
+            "percent_of_assessed": 40.0
+          },
+          "test_instruction_availability": {
+            "present": 2,
+            "absent": 7,
+            "indeterminate": 0,
+            "not_applicable": 0,
+            "assessed": 9,
+            "total": 9,
+            "percent_of_assessed": 22.2
+          }
+        },
+        "files_and_capture": {
+          "dependency_documentation": {
+            "present": 3,
+            "absent": 0,
+            "indeterminate": 6,
+            "not_applicable": 0,
+            "assessed": 3,
+            "total": 9,
+            "percent_of_assessed": 100.0
+          },
+          "implementation_usage": {
+            "present": 0,
+            "absent": 0,
+            "indeterminate": 9,
+            "not_applicable": 0,
+            "assessed": 0,
+            "total": 9,
+            "percent_of_assessed": null
+          },
+          "test_instructions_among_suites": {
+            "present": 4,
+            "absent": 0,
+            "indeterminate": 1,
+            "not_applicable": 4,
+            "assessed": 4,
+            "total": 9,
+            "percent_of_assessed": 100.0
+          },
+          "test_instruction_availability": {
+            "present": 4,
+            "absent": 4,
+            "indeterminate": 1,
+            "not_applicable": 0,
+            "assessed": 8,
+            "total": 9,
+            "percent_of_assessed": 50.0
+          }
+        }
+      },
+      "multi_experiment_analysis": {
+        "files": {
+          "dependency_documentation": {
+            "present": 3,
+            "absent": 6,
+            "indeterminate": 0,
+            "not_applicable": 0,
+            "assessed": 9,
+            "total": 9,
+            "percent_of_assessed": 33.3
+          },
+          "implementation_usage": {
+            "present": 0,
+            "absent": 9,
+            "indeterminate": 0,
+            "not_applicable": 0,
+            "assessed": 9,
+            "total": 9,
+            "percent_of_assessed": 0.0
+          },
+          "test_instructions_among_suites": {
+            "present": 3,
+            "absent": 3,
+            "indeterminate": 0,
+            "not_applicable": 3,
+            "assessed": 6,
+            "total": 9,
+            "percent_of_assessed": 50.0
+          },
+          "test_instruction_availability": {
+            "present": 3,
+            "absent": 6,
+            "indeterminate": 0,
+            "not_applicable": 0,
+            "assessed": 9,
+            "total": 9,
+            "percent_of_assessed": 33.3
+          }
+        },
+        "files_and_capture": {
+          "dependency_documentation": {
+            "present": 5,
+            "absent": 0,
+            "indeterminate": 4,
+            "not_applicable": 0,
+            "assessed": 5,
+            "total": 9,
+            "percent_of_assessed": 100.0
+          },
+          "implementation_usage": {
+            "present": 0,
+            "absent": 0,
+            "indeterminate": 9,
+            "not_applicable": 0,
+            "assessed": 0,
+            "total": 9,
+            "percent_of_assessed": null
+          },
+          "test_instructions_among_suites": {
+            "present": 6,
+            "absent": 0,
+            "indeterminate": 0,
+            "not_applicable": 3,
+            "assessed": 6,
+            "total": 9,
+            "percent_of_assessed": 100.0
+          },
+          "test_instruction_availability": {
+            "present": 6,
+            "absent": 3,
+            "indeterminate": 0,
+            "not_applicable": 0,
+            "assessed": 9,
+            "total": 9,
+            "percent_of_assessed": 66.7
+          }
+        }
+      },
+      "sir_simulation": {
+        "files": {
+          "dependency_documentation": {
+            "present": 3,
+            "absent": 6,
+            "indeterminate": 0,
+            "not_applicable": 0,
+            "assessed": 9,
+            "total": 9,
+            "percent_of_assessed": 33.3
+          },
+          "implementation_usage": {
+            "present": 1,
+            "absent": 8,
+            "indeterminate": 0,
+            "not_applicable": 0,
+            "assessed": 9,
+            "total": 9,
+            "percent_of_assessed": 11.1
+          },
+          "test_instructions_among_suites": {
+            "present": 4,
+            "absent": 2,
+            "indeterminate": 0,
+            "not_applicable": 3,
+            "assessed": 6,
+            "total": 9,
+            "percent_of_assessed": 66.7
+          },
+          "test_instruction_availability": {
+            "present": 4,
+            "absent": 5,
+            "indeterminate": 0,
+            "not_applicable": 0,
+            "assessed": 9,
+            "total": 9,
+            "percent_of_assessed": 44.4
+          }
+        },
+        "files_and_capture": {
+          "dependency_documentation": {
+            "present": 4,
+            "absent": 0,
+            "indeterminate": 5,
+            "not_applicable": 0,
+            "assessed": 4,
+            "total": 9,
+            "percent_of_assessed": 100.0
+          },
+          "implementation_usage": {
+            "present": 1,
+            "absent": 0,
+            "indeterminate": 8,
+            "not_applicable": 0,
+            "assessed": 1,
+            "total": 9,
+            "percent_of_assessed": 100.0
+          },
+          "test_instructions_among_suites": {
+            "present": 5,
+            "absent": 0,
+            "indeterminate": 1,
+            "not_applicable": 3,
+            "assessed": 5,
+            "total": 9,
+            "percent_of_assessed": 100.0
+          },
+          "test_instruction_availability": {
+            "present": 5,
+            "absent": 3,
+            "indeterminate": 1,
+            "not_applicable": 0,
+            "assessed": 8,
+            "total": 9,
+            "percent_of_assessed": 62.5
+          }
+        }
+      }
+    },
+    "by_condition": {
+      "A": {
+        "files": {
+          "dependency_documentation": {
+            "present": 0,
+            "absent": 9,
+            "indeterminate": 0,
+            "not_applicable": 0,
+            "assessed": 9,
+            "total": 9,
+            "percent_of_assessed": 0.0
+          },
+          "implementation_usage": {
+            "present": 0,
+            "absent": 9,
+            "indeterminate": 0,
+            "not_applicable": 0,
+            "assessed": 9,
+            "total": 9,
+            "percent_of_assessed": 0.0
+          },
+          "test_instructions_among_suites": {
+            "present": 0,
+            "absent": 0,
+            "indeterminate": 0,
+            "not_applicable": 9,
+            "assessed": 0,
+            "total": 9,
+            "percent_of_assessed": null
+          },
+          "test_instruction_availability": {
+            "present": 0,
+            "absent": 9,
+            "indeterminate": 0,
+            "not_applicable": 0,
+            "assessed": 9,
+            "total": 9,
+            "percent_of_assessed": 0.0
+          }
+        },
+        "files_and_capture": {
+          "dependency_documentation": {
+            "present": 1,
+            "absent": 0,
+            "indeterminate": 8,
+            "not_applicable": 0,
+            "assessed": 1,
+            "total": 9,
+            "percent_of_assessed": 100.0
+          },
+          "implementation_usage": {
+            "present": 0,
+            "absent": 0,
+            "indeterminate": 9,
+            "not_applicable": 0,
+            "assessed": 0,
+            "total": 9,
+            "percent_of_assessed": null
+          },
+          "test_instructions_among_suites": {
+            "present": 0,
+            "absent": 0,
+            "indeterminate": 0,
+            "not_applicable": 9,
+            "assessed": 0,
+            "total": 9,
+            "percent_of_assessed": null
+          },
+          "test_instruction_availability": {
+            "present": 0,
+            "absent": 9,
+            "indeterminate": 0,
+            "not_applicable": 0,
+            "assessed": 9,
+            "total": 9,
+            "percent_of_assessed": 0.0
+          }
+        }
+      },
+      "B": {
+        "files": {
+          "dependency_documentation": {
+            "present": 0,
+            "absent": 9,
+            "indeterminate": 0,
+            "not_applicable": 0,
+            "assessed": 9,
+            "total": 9,
+            "percent_of_assessed": 0.0
+          },
+          "implementation_usage": {
+            "present": 0,
+            "absent": 9,
+            "indeterminate": 0,
+            "not_applicable": 0,
+            "assessed": 9,
+            "total": 9,
+            "percent_of_assessed": 0.0
+          },
+          "test_instructions_among_suites": {
+            "present": 1,
+            "absent": 7,
+            "indeterminate": 0,
+            "not_applicable": 1,
+            "assessed": 8,
+            "total": 9,
+            "percent_of_assessed": 12.5
+          },
+          "test_instruction_availability": {
+            "present": 1,
+            "absent": 8,
+            "indeterminate": 0,
+            "not_applicable": 0,
+            "assessed": 9,
+            "total": 9,
+            "percent_of_assessed": 11.1
+          }
+        },
+        "files_and_capture": {
+          "dependency_documentation": {
+            "present": 2,
+            "absent": 0,
+            "indeterminate": 7,
+            "not_applicable": 0,
+            "assessed": 2,
+            "total": 9,
+            "percent_of_assessed": 100.0
+          },
+          "implementation_usage": {
+            "present": 0,
+            "absent": 0,
+            "indeterminate": 9,
+            "not_applicable": 0,
+            "assessed": 0,
+            "total": 9,
+            "percent_of_assessed": null
+          },
+          "test_instructions_among_suites": {
+            "present": 6,
+            "absent": 0,
+            "indeterminate": 2,
+            "not_applicable": 1,
+            "assessed": 6,
+            "total": 9,
+            "percent_of_assessed": 100.0
+          },
+          "test_instruction_availability": {
+            "present": 6,
+            "absent": 1,
+            "indeterminate": 2,
+            "not_applicable": 0,
+            "assessed": 7,
+            "total": 9,
+            "percent_of_assessed": 85.7
+          }
+        }
+      },
+      "C": {
+        "files": {
+          "dependency_documentation": {
+            "present": 9,
+            "absent": 0,
+            "indeterminate": 0,
+            "not_applicable": 0,
+            "assessed": 9,
+            "total": 9,
+            "percent_of_assessed": 100.0
+          },
+          "implementation_usage": {
+            "present": 1,
+            "absent": 8,
+            "indeterminate": 0,
+            "not_applicable": 0,
+            "assessed": 9,
+            "total": 9,
+            "percent_of_assessed": 11.1
+          },
+          "test_instructions_among_suites": {
+            "present": 8,
+            "absent": 1,
+            "indeterminate": 0,
+            "not_applicable": 0,
+            "assessed": 9,
+            "total": 9,
+            "percent_of_assessed": 88.9
+          },
+          "test_instruction_availability": {
+            "present": 8,
+            "absent": 1,
+            "indeterminate": 0,
+            "not_applicable": 0,
+            "assessed": 9,
+            "total": 9,
+            "percent_of_assessed": 88.9
+          }
+        },
+        "files_and_capture": {
+          "dependency_documentation": {
+            "present": 9,
+            "absent": 0,
+            "indeterminate": 0,
+            "not_applicable": 0,
+            "assessed": 9,
+            "total": 9,
+            "percent_of_assessed": 100.0
+          },
+          "implementation_usage": {
+            "present": 1,
+            "absent": 0,
+            "indeterminate": 8,
+            "not_applicable": 0,
+            "assessed": 1,
+            "total": 9,
+            "percent_of_assessed": 100.0
+          },
+          "test_instructions_among_suites": {
+            "present": 9,
+            "absent": 0,
+            "indeterminate": 0,
+            "not_applicable": 0,
+            "assessed": 9,
+            "total": 9,
+            "percent_of_assessed": 100.0
+          },
+          "test_instruction_availability": {
+            "present": 9,
+            "absent": 0,
+            "indeterminate": 0,
+            "not_applicable": 0,
+            "assessed": 9,
+            "total": 9,
+            "percent_of_assessed": 100.0
+          }
+        }
+      }
+    }
+  }
+}

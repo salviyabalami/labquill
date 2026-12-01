@@ -1,5 +1,7 @@
 # Benchmark v2
 
+The [four-stage research guide](../supplementary/README.md) connects the original benchmark and formatting diagnostic to the later reference-suite and documentation assessments. It indexes the public data, denominators and verification commands.
+
 The prompt-only v2 study is complete. It evaluated 27 implementations from GPT-6 with Light reasoning across 540 benchmark case evaluations (20 per implementation). The original batch passed 520 cases. [Results summary](SUMMARY.md) · [Research report](REPORT.md)
 
 ## Public data

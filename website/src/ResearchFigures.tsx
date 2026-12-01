@@ -14,7 +14,7 @@ import {
 } from "./research";
 import type { Condition, Count } from "./research";
 
-function Comparison({
+export function Comparison({
   caption,
   rows,
   compact = false,
@@ -134,42 +134,8 @@ export function TestFigure() {
         </div>
       ))}
       <figcaption>
-        Guided prompts explicitly requested tests. The study measured test
-        inclusion and left effectiveness unassessed.
+        Both Labquill-assisted conditions explicitly requested tests. The original benchmark recorded inclusion. A later assessment ran the collected suites against qualified references; inclusion alone cannot establish effectiveness.
       </figcaption>
-    </figure>
-  );
-}
-
-export function BenchmarkFigure() {
-  return (
-    <figure className="benchmark">
-      <figcaption>Scientific cases passed · scale from 0% to 100%</figcaption>
-      <div className="bench-grid">
-        {conditions.map((id) => (
-          <div key={id} className={"tone-" + id}>
-            <h3>{label(id)}</h3>
-            {(
-              [
-                ["Original", primary.conditions[id].cases],
-                [
-                  "Formatting-adjusted",
-                  diagnostic.adjusted_cases_by_condition[id],
-                ],
-              ] as [string, Count][]
-            ).map(([name, c]) => (
-              <div className="bench-measure" key={name}>
-                <div>
-                  {name} <b>{score(c)}</b>
-                </div>
-                <div className="bench-track" aria-hidden="true">
-                  <i style={{ width: rate(c) + "%" }} />
-                </div>
-              </div>
-            ))}
-          </div>
-        ))}
-      </div>
     </figure>
   );
 }
@@ -190,12 +156,11 @@ export function ResultsTable() {
       "Robustness (edge and invalid)",
       (id) => primary.conditions[id].robustness,
     ],
-    ["Development test inclusion", tests],
   ];
   return (
     <Comparison
       compact
-      caption="Public outcomes by condition"
+      caption="Scientific benchmark performance"
       rows={metrics.map(([name, get]) => ({
         name,
         value: (id) => {

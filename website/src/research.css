@@ -630,3 +630,23 @@
     font-size: 0.75rem;
   }
 }
+.science-tasks,.engineering-grid {display:grid;gap:1rem;margin:1.25rem 0;grid-template-columns:repeat(3,minmax(0,1fr))}
+.science-tasks > div,.engineering-chart,.foundation {border:1px solid var(--border);border-radius:7px;padding:1.1rem;background:var(--surface)}
+.science-tasks > div {background:#152538;color:#f8fafc}
+.science-tasks svg {margin-inline:auto;color:#59cfd0;width:26px;height:26px}
+.science-tasks h3 {margin:.75rem 0 .4rem}
+.science-tasks p {font-size:.9rem;color:#c5d4e0;margin:0}
+.engineering-grid {grid-template-columns:repeat(2,minmax(0,1fr))}
+.series-key {display:flex;gap:.6rem 1.2rem;flex-wrap:wrap;margin-top:1.25rem;font-size:.82rem}
+.series-key i {display:inline-block;background:var(--series);width:.65rem;height:.65rem;border-radius:50%;margin-right:.4rem}
+.engineering-chart figcaption {font-weight:650;font-size:1.12rem}
+.metric-group {margin-top:1rem}
+.metric-group h4 {font-size:.89rem;margin-bottom:.4rem}
+.metric-row {display:grid;align-items:center;grid-template-columns:1em minmax(0,1fr) 15ch;gap:.6rem;font:.76rem/1.8 var(--mono)}
+.metric-row .bench-track {margin:0;border-radius:3px;overflow:hidden}
+.metric-row span {min-width:13ch;text-align:right}
+.foundation > div {display:flex;gap:1rem;align-items:center}
+.foundation > div + div {margin-top:1rem;padding-top:1rem;border-top:1px solid var(--border)}
+.foundation strong,.foundation svg {color:var(--link);font-size:1.7rem}
+.foundation p {margin:.35rem 0 0}
+@media(max-width:950px){.engineering-grid,.science-tasks{grid-template-columns:1fr}}

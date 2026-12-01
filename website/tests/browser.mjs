@@ -517,22 +517,20 @@ try {
     const row = page.locator(".dot-row").nth(index);
     assert.equal(await row.locator(".dots i").count(), tests.total);
     assert.equal(await row.locator(".dots .filled").count(), tests.passed);
-    const bars = page
-      .locator(".bench-grid > div")
-      .nth(index)
-      .locator(".bench-measure");
-    for (const [series, count] of [
-      counts.cases,
-      diagnostic.adjusted_cases_by_condition[id],
-    ].entries()) {
-      const percent = ((100 * count.passed) / count.total).toLocaleString(
-        "en-US",
-        { maximumFractionDigits: 2 },
-      );
-      assert.equal(
-        await bars.nth(series).locator("b").textContent(),
-        count.passed + "/" + count.total + " (" + percent + "%)",
-      );
+    const originalRow = page.getByRole("row").filter({has:page.getByRole("rowheader",{name:"Original scientific correctness", exact:true})});
+    const adjustedRow = page.getByRole("row").filter({has:page.getByRole("rowheader",{name:"Formatting-adjusted correctness", exact:true})});
+    for(const [rowLocator,c] of [[originalRow,counts.cases],[adjustedRow,diagnostic.adjusted_cases_by_condition[id]]]){
+      assert.match(await rowLocator.locator("td").nth(index).innerText(),new RegExp(c.passed+"/"+c.total));
+    }
+  }
+  const supplement=JSON.parse(await readFile("../evaluation/supplementary/results.json","utf8"));
+  for(const [metricIndex,key] of ["docstring","helper","included","dependency_documentation","test_instruction_availability","implementation_usage"].entries()){
+    for(const [i,id] of ["A","B","C"].entries()){
+      const c=supplement.by_condition[id][key] || supplement.documentation_extension.by_condition[id].files[key];
+      const passed=c.numerator??c.present,total=c.denominator??c.assessed;
+      const bar=page.locator(".metric-group").nth(metricIndex).locator(".metric-row").nth(i);
+      assert.equal(await bar.locator("span").innerText(),passed+"/"+total+" ("+(100*passed/total).toLocaleString("en-US",{maximumFractionDigits:2})+"%)");
+      assert.ok(Math.abs(await bar.locator("i").evaluate(el=>parseFloat(el.style.width))-100*passed/total)<.001);
     }
   }
   for (const summary of await page.locator(".previews summary").all()) {
@@ -562,7 +560,7 @@ try {
       );
       if (width !== 320) await snap("test-inclusion-" + width + "-" + theme);
       if (theme === "light" && width !== 320) {
-        for (const diagram of ["layers", "repository", "methodology"]) {
+        for (const diagram of ["layers", "repository", "methodology","science-tasks","engineering-grid"]) {
           await page.locator("." + diagram).screenshot({path: ".review/" + diagram + "-" + width + ".png", animations: "disabled"});
         }
       }
